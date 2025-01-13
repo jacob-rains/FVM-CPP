@@ -13,7 +13,6 @@ std::string
 Face::to_string() const {
     std::string result = "Face " + std::to_string(this->idx_) + ": {\n";
     for (idx_t point_i = 0; point_i < this->size(); point_i++) {
-        DMSG(result)
         result += INDENT + this->get(point_i).to_string() + "\n";
     }
     return result + "}";
@@ -49,8 +48,6 @@ Face::area() const {
 // Setters
 void 
 Face::set_mesh(Mesh* msh) {
-    DMSG("In set_mesh: ");
-    DMSG("Queried by " << std::hex << msh);
     this->mesh_ = msh; 
 }
 

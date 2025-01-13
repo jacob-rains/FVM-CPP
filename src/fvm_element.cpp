@@ -28,8 +28,6 @@ operator<<(std::ostream& stream, const FVM::Element e) {
 // Getters
 const Face& 
 Element::get(const idx_t id) const {
-    DMSG("Querying element " + std::to_string(this->idx_) 
-         + " for face " + std::to_string(id));
     return this->mesh_->faces()[this->faces_[id]];
 }
 

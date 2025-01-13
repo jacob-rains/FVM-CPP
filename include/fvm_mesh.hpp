@@ -9,7 +9,6 @@ namespace FVM {
 class Mesh;
 
 class Face {
-
 public:
     /* Constructors */
     // Default
@@ -77,7 +76,6 @@ private:
 };
 
 class Element {
-
 public:
     /* Constructors */
     // Default
