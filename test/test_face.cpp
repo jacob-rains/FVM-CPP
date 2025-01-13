@@ -48,7 +48,6 @@ test_face_Sf(void) {
 int 
 main(void) {
     std::cout << "========= test_face =========" << std::endl;
-    M1.process();
     test_face_to_string();
     test_face_get();
     test_face_to_string();

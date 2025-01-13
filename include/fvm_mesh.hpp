@@ -155,7 +155,7 @@ public:
     // Standard
     Mesh(const idx_t idx, const std::vector<Point>& pts,
          const std::vector<Face>& fcs, const std::vector<Element>& elems)
-    : idx_(idx), points_(pts), faces_(fcs), elements_(elems) {}
+    : idx_(idx), points_(pts), faces_(fcs), elements_(elems) { this->process(); }
 
     /* I/O */
     std::string to_string() const;
