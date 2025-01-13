@@ -1,0 +1,35 @@
+#ifndef FVM_UTILS_HPP_
+#define FVM_UTILS_HPP_
+
+#include <vector>
+#include <algorithm>
+#include <cmath>
+#include <limits>
+#include <string>
+#include <typeinfo>
+
+namespace FVM {
+
+// Indent used in to_string functions
+static const std::string INDENT = "\t";
+
+static constexpr double
+sqr(const double x) {
+    return x * x;
+}
+
+static constexpr bool
+is_close(const double x, const double y) {
+    return (std::fabs(x - y) < 10 * std::numeric_limits<float>::epsilon());
+}
+
+template<class T>
+static bool
+contains(const std::vector<T>& arr, const T val) {
+    auto it = std::find(arr.begin(), arr.end(), val);
+    return it != arr.end();
+}
+
+}
+
+#endif // FVM_UTILS_HPP_

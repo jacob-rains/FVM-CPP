@@ -1,0 +1,77 @@
+include mk/CPlusPlus.mk
+
+# Directory names
+INC_DIR := include
+SRC_DIR := src
+BIN_DIR := bin
+EXT_DIR := ../boost_1_87_0
+
+# Target names
+LIB_NAME := fvm
+EXE_NAME := main
+
+EXE := $(BIN_DIR)/$(EXE_NAME)
+LIB := $(BIN_DIR)/lib$(LIB_NAME)$(DLIB_EXT)
+
+SRCS := $(wildcard $(SRC_DIR)/*$(SRC_EXT))
+HEADERS := $(wildcard $(INC_DIR)/*$(HEADER_EXT)) \
+		   $(wildcard $(SRC_DIR)/*$(HEADER_EXT))
+
+OBJS := $(SRCS:$(SRC_EXT)=$(OBJ_EXT))
+
+CLEAN_TARGETS := $(LIB) $(OBJS) $(EXE)
+
+build: $(OBJS) $(LIB) $(EXE)
+.PHONY: build
+
+all: build test
+.PHONY: all
+
+# Build main executable
+$(EXE): $(EXE_NAME)$(SRC_EXT) $(LIB)
+	$(CXX) $< -I$(INC_DIR) $(addprefix -I,$(EXT_DIR)) -l$(LIB_NAME) -L$(BIN_DIR) -o $@
+
+# Build object files
+$(OBJS): %$(OBJ_EXT): %$(SRC_EXT) $(HEADERS)
+	$(CXX) -shared -fPIC -c $< -o $@ -I$(INC_DIR) $(addprefix -I,$(EXT_DIR))
+
+# Build shared library
+$(LIB): $(OBJS)
+	$(AR) $(ARFLAGS) $@ $(OBJS)
+
+clean:
+	rm -f $(CLEAN_TARGETS)
+.PHONY: clean
+
+clean-all allclean:
+	make -C test clean
+	make clean
+.PHONY: clean-all allclean
+
+dmsg:
+	$(info $(CXXFLAGS))
+.PHONY: dmsg
+
+re:	clean all
+.PHONY: re
+
+re-all:	clean-all all
+	make -C test all
+.PHONY: re-all
+
+re-test retest:
+	make -C test clean
+	make -C test all
+.PHONY: re-test retest
+
+run:
+	@$(EXE)
+.PHONY: run
+
+testpy pytest:
+	make -C test testpy
+.PHONY: testpy pytest
+
+test tests:
+	@make -C test all
+.PHONY: test tests
