@@ -2,12 +2,13 @@ include ../mk/CPlusPlus.mk
 
 INC_DIR := ../include
 BIN_DIR := ../bin
+OUT_DIR := ./bin
 
 LIBS := $(wildcard $(BIN_DIR)/*$(DLIB_EXT))
 LIBNAMES := $(LIBS:$(BIN_DIR)/lib%$(DLIB_EXT)=%)
 
 TEST_SRCS := $(wildcard test*$(SRC_EXT))
-TESTS := $(TEST_SRCS:$(SRC_EXT)=)
+TESTS := $(TEST_SRCS:%$(SRC_EXT)=$(OUT_DIR)/%)
 
 PYTHON_TESTS := tests.py
 
@@ -16,7 +17,7 @@ CLEAN_TARGETS := $(TESTS)
 all: $(TESTS) run
 .PHONY:
 
-$(TESTS): %: %.cpp
+$(TESTS): $(OUT_DIR)/%: %.cpp
 	$(CXX) $(CXXFLAGS) $< -o $@ \
 	-I$(INC_DIR) -L$(BIN_DIR) $(addprefix -l,$(LIBNAMES))
 
@@ -29,7 +30,7 @@ dmsg:
 .PHONY: dmsg
 
 run:
-	$(foreach test,$(TESTS),./$(test);)
+	$(foreach test,$(TESTS),$(test);)
 .PHONY: run
 
 testpy pytest:

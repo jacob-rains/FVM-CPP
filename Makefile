@@ -4,7 +4,6 @@ include mk/CPlusPlus.mk
 INC_DIR := include
 SRC_DIR := src
 BIN_DIR := bin
-EXT_DIR := ../boost_1_87_0
 
 # Target names
 LIB_NAME := fvm

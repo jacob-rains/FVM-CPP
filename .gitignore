@@ -1,0 +1,17 @@
+# vscode folder
+.vscode/
+
+# build output
+bin/
+__pycache__/
+
+# build results
+*.o
+*.so
+*.a
+*.exe
+*.dll
+*.obj
+*.lib
+*.pyc
+*.pyd
