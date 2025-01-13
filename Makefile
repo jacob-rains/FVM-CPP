@@ -11,9 +11,11 @@ BIN_DIR := bin
 LIB_NAME := fvm
 EXE_NAME := main
 
+LIB_EXT := $(SLIB_EXT)
+
 EXE := $(BIN_DIR)/$(EXE_NAME)
-# Converts "foo" to "$(BIN_DIR)/libfoo.so"
-LIB := $(BIN_DIR)/lib$(LIB_NAME)$(DLIB_EXT)
+# Converts "foo" to "$(BIN_DIR)/libfoo.a"
+LIB := $(BIN_DIR)/lib$(LIB_NAME)$(LIB_EXT)
 
 SRCS := $(wildcard $(SRC_DIR)/*$(SRC_EXT))
 HEADERS := $(wildcard $(INC_DIR)/*$(HEADER_EXT)) \

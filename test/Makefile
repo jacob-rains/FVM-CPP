@@ -6,10 +6,12 @@ INC_DIR := ../include
 BIN_DIR := ../bin
 OUT_DIR := ./bin
 
-# All libraries in BIN_DIR with .so extension
-LIBS := $(wildcard $(BIN_DIR)/*$(DLIB_EXT))
-# Converts "libfoo.so" to "foo"
-LIBNAMES := $(LIBS:$(BIN_DIR)/lib%$(DLIB_EXT)=%)
+LIB_EXT := $(SLIB_EXT)
+
+# All libraries in BIN_DIR with .a extension
+LIBS := $(wildcard $(BIN_DIR)/*$(LIB_EXT))
+# Converts "libfoo.a" to "foo"
+LIBNAMES := $(LIBS:$(BIN_DIR)/lib%$(LIB_EXT)=%)
 
 TEST_HEADERS := $(wildcard test*$(HEADER_EXT))
 TEST_SRCS := $(wildcard test*$(SRC_EXT))
