@@ -25,7 +25,8 @@ static FVM::Face tmp_F1(0, F1_vec);
 // Construct element from face index
 static std::vector<FVM::idx_t> E1_vec = {0};
 static FVM::Element tmp_E1(0, E1_vec);
-// Construct object arrays for mesh
+// Construct object arrays for mesh (note that this copies the existing objects)
+// so any changes done to these or the mesh that uses them won't be propagated
 static std::vector<FVM::Point> points = {P1, P2, P3, P4};
 static std::vector<FVM::Face> faces = {tmp_F1};
 static std::vector<FVM::Element> elements = {tmp_E1};
