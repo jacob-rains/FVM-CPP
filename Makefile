@@ -10,6 +10,7 @@ LIB_NAME := fvm
 EXE_NAME := main
 
 EXE := $(BIN_DIR)/$(EXE_NAME)
+# Converts "foo" to "$(BIN_DIR)/libfoo.so"
 LIB := $(BIN_DIR)/lib$(LIB_NAME)$(DLIB_EXT)
 
 SRCS := $(wildcard $(SRC_DIR)/*$(SRC_EXT))

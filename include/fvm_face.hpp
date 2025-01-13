@@ -7,15 +7,15 @@ namespace FVM {
 
 struct Face {
     // Member variables
-    const std::size_t idx;
+    const idx_t idx;
     std::vector<Point*> points;
     // Indices of owner and neighbor elements
-    std::ptrdiff_t owner;
-    std::ptrdiff_t neighbor;
+    sidx_t owner;
+    sidx_t neighbor;
 
     // Constructors
     Face() : idx(0), points(0), owner(-1), neighbor(-1) {}
-    Face(const std::size_t idx, const std::vector<Point*>& points)
+    Face(const idx_t idx, const std::vector<Point*>& points)
     : idx(idx), points(points), owner(-1), neighbor(-1) 
     { this->process(); }
 

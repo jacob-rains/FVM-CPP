@@ -7,7 +7,7 @@ using namespace FVM;
 std::string 
 Mesh::to_string() const {
     std::string result = "Mesh " + std::to_string(this->idx) + ": {\n";
-    for (size_t elem_i = 0; elem_i < this->elements.size(); elem_i++) {
+    for (idx_t elem_i = 0; elem_i < this->elements.size(); elem_i++) {
         result += INDENT 
                + "Element " + std::to_string(this->elements[elem_i]->idx) + "\n";
     }

@@ -4,7 +4,9 @@ INC_DIR := ../include
 BIN_DIR := ../bin
 OUT_DIR := ./bin
 
+# All libraries in BIN_DIR with .so extension
 LIBS := $(wildcard $(BIN_DIR)/*$(DLIB_EXT))
+# Converts "libfoo.so" to "foo"
 LIBNAMES := $(LIBS:$(BIN_DIR)/lib%$(DLIB_EXT)=%)
 
 TEST_SRCS := $(wildcard test*$(SRC_EXT))

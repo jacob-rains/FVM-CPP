@@ -7,13 +7,13 @@ namespace FVM {
 
 struct Element {
     // Member variables
-    const std::size_t idx;
+    const idx_t idx;
     std::vector<Face*> faces;
     Point centroid;
 
     // Constructors
     Element() : idx(0), faces(0) {}
-    Element(const std::size_t idx, const std::vector<Face*>& faces)
+    Element(const idx_t idx, const std::vector<Face*>& faces)
     : idx(idx), faces(faces) {}
 
     // I/O

@@ -10,6 +10,10 @@
 
 namespace FVM {
 
+// Typedefs
+typedef std::size_t idx_t;
+typedef std::ptrdiff_t sidx_t;
+
 // Indent used in to_string functions
 static const std::string INDENT = "\t";
 
