@@ -1,3 +1,5 @@
+DEBUG = 0
+
 include mk/CPlusPlus.mk
 
 # Directory names
