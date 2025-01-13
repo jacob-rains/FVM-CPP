@@ -22,13 +22,11 @@ match_all_regex(const boost::regex& reg, const std::string& text) {
     return matches;
 }
 
-
-
-int 
-main(int argc, char* argv[]) {
-    std::string line;
-    std::ifstream infile(filepath + filename);
+void
+print_regex_patterns(std::string file) {
+    std::ifstream infile(file);
     std::vector<std::string> matches;
+    std::string line;
 
     std::cout << "Regex pattern: " << float_pattern << std::endl;
     if (infile.is_open()) {
@@ -47,6 +45,24 @@ main(int argc, char* argv[]) {
         infile.close();
     } else {
         std::cout << "Unable to open " << filepath << std::endl;
+    }
+}
+
+int 
+main(int argc, char* argv[]) {
+    std::string line;
+    std::string errmsg;
+    if (argc == 1) {
+        errmsg = "No input files...";
+        std::cerr << errmsg << std::endl;
+        throw(errmsg);
+    } else if (argc > 2) {
+        errmsg = "Too many input files (" + std::to_string(argc - 1)
+               + ").  Only one is needed...";
+        std::cerr << errmsg << std::endl;
+        throw(errmsg);
+    } else {
+        print_regex_patterns(argv[1]);
     }
 
     return 0;

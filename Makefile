@@ -51,7 +51,7 @@ dmsg:
 	$(info $(CXXFLAGS))
 .PHONY: dmsg
 
-re:	clean all
+re:	clean build
 .PHONY: re
 
 re-all:	clean-all all
@@ -64,7 +64,7 @@ re-test retest:
 .PHONY: re-test retest
 
 run:
-	@$(EXE)
+	@$(EXE) test/inputs/regextest.txt
 .PHONY: run
 
 testpy pytest:
