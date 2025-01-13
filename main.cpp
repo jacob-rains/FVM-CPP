@@ -24,11 +24,11 @@ match_all_regex(const boost::regex& reg, const std::string& text) {
 
 void
 print_regex_patterns(std::string file) {
-    std::ifstream infile(file);
     std::vector<std::string> matches;
     std::string line;
 
-    std::cout << "Regex pattern: " << float_pattern << std::endl;
+    std::ifstream infile(file);
+    
     if (infile.is_open()) {
         while (getline(infile, line)) {
             std::cout << line << std::endl;
@@ -62,6 +62,7 @@ main(int argc, char* argv[]) {
         std::cerr << errmsg << std::endl;
         throw(errmsg);
     } else {
+        std::cout << "Regex pattern: " << float_pattern << std::endl;
         print_regex_patterns(argv[1]);
     }
 

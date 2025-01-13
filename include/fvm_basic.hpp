@@ -8,6 +8,9 @@
 #include <string>
 #include <typeinfo>
 
+// Preprocessor define to turn on/off inlining to compare performance
+#define FVM_INLINE inline
+
 namespace FVM {
 
 // Typedefs

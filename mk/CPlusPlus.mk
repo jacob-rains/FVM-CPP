@@ -1,6 +1,10 @@
 # C++ Compiler + flags
 CXX := g++
-CXXFLAGS := -Wall -Wextra -O3
+ifeq ($(DEBUG),1)
+	CXXFLAGS = -Wall -Wextra -O3
+else
+	CXXFLAGS = -Wall -Wextra -ggdb
+endif
 
 # Archiver + flags
 AR := ar

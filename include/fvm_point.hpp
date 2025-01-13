@@ -17,6 +17,7 @@ struct Point {
     Point() : x(0), y(0), z(0) {}
     Point(const double x, const double y, const double z)
     : x(x), y(y), z(z) {}
+    Point(const Point& p) : x(p.x), y(p.y), z(p.z) {}
 
     // I/O
     std::string to_string() const;

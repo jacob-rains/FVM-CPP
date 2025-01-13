@@ -1,5 +1,10 @@
 #include "fvm_point.hpp"
-#include "fvm_basic.hpp"
+
+#if defined(DEBUG) || defined(POINT_DEBUG)
+#define DMSG(...) std::cout << __VA_ARGS__ << std::endl;
+#else
+#define DMSG(...)
+#endif // DEBUG || POINT_DEBUG
 
 using namespace FVM;
 

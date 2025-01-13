@@ -1,28 +1,39 @@
 // I'm aware that it isn't all randomized, but perfection is the enemy of progress
 #ifndef TEST_COMMON_HPP_
 #define TEST_COMMON_HPP_
+
 // #define PRINT_RESULTS
 
 #ifdef PRINT_RESULTS
-    #define TEST_DMSG(x) std::cout << (x) << std::endl;
+    #define TEST_DMSG(...) std::cout << __VA_ARGS__ << std::endl;
 #else
-    #define TEST_DMSG(x)
+    #define TEST_DMSG(...)
 #endif // PRINT_RESULTS
 
 #include <cassert>
 #include <iostream>
 #include "fvm.hpp"
 
-static FVM::Point P1(-0.6169611, 0.24421754, -0.12454452);
-static FVM::Point P2(0.57071717, 0.55995162, -0.45481479);
-static FVM::Point P3(-0.44707149, 0.60374436, 0.91627871);
-static FVM::Point P4(-0.88436546, 0.50199025, 1.08805746);
-static std::vector<FVM::Point*> F1_vec = {&P1, &P2, &P3, &P4};
-static FVM::Face F1(0, F1_vec);
-static std::vector<FVM::Face*> E1_vec = {&F1};
-static FVM::Element E1(0, E1_vec);
-static std::vector<FVM::Element*> M1_vec = {&E1};
-static FVM::Mesh M1(0, M1_vec);
+static FVM::Point P1(-0.6169611, 0.24421754, -0.12454452); // Point 0
+static FVM::Point P2(0.57071717, 0.55995162, -0.45481479); // Point 1
+static FVM::Point P3(-0.44707149, 0.60374436, 0.91627871); // Point 2
+static FVM::Point P4(-0.88436546, 0.50199025, 1.08805746); // Point 3
+
+// Construct face from point indices
+static std::vector<FVM::idx_t> F1_vec = {0, 1, 2, 3};
+static FVM::Face tmp_F1(0, F1_vec);
+// Construct element from face index
+static std::vector<FVM::idx_t> E1_vec = {0};
+static FVM::Element tmp_E1(0, E1_vec);
+// Construct object arrays for mesh
+static std::vector<FVM::Point> points = {P1, P2, P3, P4};
+static std::vector<FVM::Face> faces = {tmp_F1};
+static std::vector<FVM::Element> elements = {tmp_E1};
+
+// Construct mesh
+static FVM::Mesh M1(3, points, faces, elements);
+static const FVM::Face& F1 = M1.faces()[0];
+static const FVM::Element& E1 = M1.elements()[0];
 static const double S1 = 0.7518652694841894;
 
 #endif // TEST_COMMON_HPP_

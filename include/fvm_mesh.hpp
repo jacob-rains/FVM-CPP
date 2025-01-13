@@ -1,22 +1,206 @@
 #ifndef FVM_MESH_HPP_
 #define FVM_MESH_HPP_
 
-#include "fvm_element.hpp"
+#include "fvm_point.hpp"
 
 namespace FVM {
 
-struct Mesh {
-    // Member variables
-    const idx_t idx;
-    std::vector<Element*> elements;
+// Forward declaration of Mesh
+class Mesh;
 
-    // Constructors
-    Mesh() : idx(0), elements(0) {}
-    Mesh(const idx_t idx, const std::vector<Element*>& elements)
-    : idx(idx), elements(elements) {}
+class Face {
 
-    // I/O
+public:
+    /* Constructors */
+    // Default
+    Face() : mesh_(0), idx_(0), points_(0), owner_(0), neighbor_(-1) {}
+    // Standard
+    Face(const idx_t id, const std::vector<idx_t>& pts)
+    : mesh_(0), idx_(id), points_(pts), owner_(0), neighbor_(-1) {}
+    // Copy
+    Face(const Face& f) 
+    : mesh_(f.mesh_), idx_(f.idx_), points_(f.points_), owner_(f.owner_), 
+      neighbor_(f.neighbor_), centroid_(f.centroid_), area_(f.area_) {}
+
+    /* I/O */
     std::string to_string() const;
+
+    /* Getters */
+    // Get Point by local index
+    const Point& get(const idx_t id) const;
+    // Get global index of face
+    FVM_INLINE idx_t idx() const { return this->idx_; }
+    // Get list of global indices that define face
+    FVM_INLINE const std::vector<idx_t>& point_ids() const { return this->points_; }
+    // Get size of face (number of points)
+    FVM_INLINE idx_t size() const { return this->points_.size(); }
+    // Get centroid of face (must be processed first)
+    const Point& centroid() const;
+    // Get surface area vector of face (must be processed first)
+    Point Sf() const;
+    // Get area of face (must be processed first)
+    double area() const;
+
+    /* Setters */
+    // Set pointer to parent mesh
+    void set_mesh(Mesh* msh);
+
+    /* Operator overloads */
+    // Get Point by local index.  Alias of get().
+    FVM_INLINE const Point& operator[](const idx_t id) const { return this->get(id); }
+
+    /* Processor */
+    // Process face by computing centroid and surface area
+    void process() { this->compute_centroid_and_surface_area_(); }
+
+private:
+    /* Member variables */
+    // Pointer to parent mesh, set by set_mesh()
+    Mesh* mesh_;
+    // Index of self in parent mesh's list of faces
+    idx_t idx_;
+    // List of indices that reference which points define the face
+    std::vector<idx_t> points_;
+    // Index of owner element
+    sidx_t owner_;
+    // Index of neighbor element (-1 if a boundary face)
+    sidx_t neighbor_;
+
+    /* Member variables not normally initialized by constructor */
+    // Centroid of face, computed in compute_centroid_and_surface_area_()
+    Point centroid_ = Point(0, 0, 0);
+    // Area of face, computed in compute_centroid_and_surface_area_()
+    double area_ = 0;
+    
+    /* Private processors */
+    void compute_centroid_and_surface_area_();
+};
+
+class Element {
+
+public:
+    /* Constructors */
+    // Default
+    Element() : mesh_(0), idx_(0), faces_(0) {}
+    // Standard
+    Element(const idx_t id, const std::vector<idx_t>& fcs)
+    : mesh_(0), idx_(id), faces_(fcs) {}
+    // Copy
+    Element(const Element& e) 
+    : mesh_(e.mesh_), idx_(e.idx_), faces_(e.faces_), points_(e.points_), 
+      centroid_(e.centroid_), volume_(e.volume_) {}
+
+    /* I/O */
+    std::string to_string() const;
+
+    /* Getters */
+    // Get Face by local index
+    const Face& get(const idx_t id) const;
+    // Get Point by local index (not in any particular order)
+    const Point& get_point(const idx_t id) const;
+    // Get global index of element
+    FVM_INLINE idx_t idx() const { return this->idx_; }
+    // Get list of global indices of faces in element
+    FVM_INLINE const std::vector<idx_t>& face_ids() const { return this->faces_; }
+    // Get list of global indices of points in element
+    FVM_INLINE const std::vector<idx_t>& point_ids() const { return this->points_; }
+    // Get size of element (number of faces)
+    FVM_INLINE idx_t size() const { return this->faces_.size(); }
+
+    /* Setters */
+    // Set pointer to parent mesh
+    void set_mesh(Mesh* msh) { this->mesh_ = msh; }
+
+    /* Operator overloads */
+    // Get Face by local index.  Alias of get().
+    FVM_INLINE const Face& operator[](const idx_t id) const { return this->get(id); }
+
+    /* Processor */
+    // Process element by collecting all defining points, and then
+    // computing centroid and volume
+    void 
+    process() { this->collect_points_(); this->compute_centroid_and_volume_(); }
+
+private:
+    /* Member variables */
+    // Pointer to parent mesh, set by set_mesh()
+    Mesh* mesh_;
+    // Index of self in parent mesh's list of elements
+    idx_t idx_;
+    // List of indices that reference which faces define the element
+    std::vector<idx_t> faces_;
+
+    /* Member variables not normally initialized by constructor */
+    // List of indices that reference which unique points define the element.
+    // Computed by collect_points_()
+    std::vector<idx_t> points_;
+    // Centroid of element, computed in compute_centroid_and_volume_()
+    Point centroid_ = Point(0, 0, 0);
+    // Volume of element, computed in compute_centroid_and_volume_()
+    double volume_ = 0;
+
+    /* Private processors */
+    // Collect all points that define element without duplicates.  Initializes
+    // this->points_
+    void collect_points_();
+    // Compute centroid and volume of element
+    void compute_centroid_and_volume_();
+};
+
+class Mesh {
+public:
+    /* Constructors */
+    // Default
+    Mesh() : idx_(0), points_(0), faces_(0), elements_(0) {}
+    // Standard
+    Mesh(const idx_t idx, const std::vector<Point>& pts,
+         const std::vector<Face>& fcs, const std::vector<Element>& elems)
+    : idx_(idx), points_(pts), faces_(fcs), elements_(elems) {}
+
+    /* I/O */
+    std::string to_string() const;
+
+    /* Getters */
+    // Get global index of mesh
+    idx_t idx() const { return this->idx_; }
+    FVM_INLINE idx_t num_points() const { return this->points_.size(); }
+    FVM_INLINE idx_t num_faces() const { return this->faces_.size(); }
+    FVM_INLINE idx_t num_elements() const { return this->elements_.size(); }
+    // Get array of points
+    FVM_INLINE const std::vector<Point>& points() const { return this->points_; }
+    // Get array of faces
+    FVM_INLINE const std::vector<Face>& faces() const { return this->faces_; }
+    // Get array of elements
+    FVM_INLINE const std::vector<Element>& elements() const { return this->elements_; }
+
+    /* Setters */
+    // Set array of points
+    void set_points(const std::vector<Point>& points);
+    // Set array of faces
+    void set_faces(const std::vector<Face>& faces);
+    // Set array of elements
+    void set_elements(const std::vector<Element>& elements);
+
+    /* Processor */
+    // Process mesh by processing each face followed by processing each element
+    void process() { this->process_faces_(); this->process_elements_(); };
+
+private:
+    /* Member variables */
+    // Index of self in case multiple meshes are implemented in the future
+    idx_t idx_;
+    // Array of points that define the mesh
+    std::vector<Point> points_;
+    // Array of faces that define the mesh
+    std::vector<Face> faces_;
+    // Array of elements that define the mesh
+    std::vector<Element> elements_;
+
+    /* Private processors */
+    // Processes each child face
+    void process_faces_();
+    // Processes each child element
+    void process_elements_();
 };
 
 }

@@ -5,7 +5,17 @@ using namespace FVM;
 
 static void
 test_face_to_string() {
+    TEST_DMSG("test_face_to_string:");
     TEST_DMSG(F1);
+}
+
+static void
+test_face_get() {
+    const Point test = F1.get(1);
+    const Point ans = P2;
+    TEST_DMSG("test_face_get:");
+    TEST_DMSG(test);
+    assert((int) is_close(test, ans));
 }
 
 static void
@@ -38,6 +48,9 @@ test_face_Sf(void) {
 int 
 main(void) {
     std::cout << "========= test_face =========" << std::endl;
+    M1.process();
+    test_face_to_string();
+    test_face_get();
     test_face_to_string();
     test_face_area();
     test_face_centroid();

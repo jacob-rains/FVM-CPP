@@ -9,6 +9,7 @@ LIBS := $(wildcard $(BIN_DIR)/*$(DLIB_EXT))
 # Converts "libfoo.so" to "foo"
 LIBNAMES := $(LIBS:$(BIN_DIR)/lib%$(DLIB_EXT)=%)
 
+TEST_HEADERS := $(wildcard test*$(HEADER_EXT))
 TEST_SRCS := $(wildcard test*$(SRC_EXT))
 TESTS := $(TEST_SRCS:%$(SRC_EXT)=$(OUT_DIR)/%)
 
@@ -19,7 +20,7 @@ CLEAN_TARGETS := $(TESTS)
 all: $(TESTS) run
 .PHONY:
 
-$(TESTS): $(OUT_DIR)/%: %.cpp
+$(TESTS): $(OUT_DIR)/%: %.cpp $(LIBS) $(TEST_HEADERS)
 	$(CXX) $(CXXFLAGS) $< -o $@ \
 	-I$(INC_DIR) -L$(BIN_DIR) $(addprefix -l,$(LIBNAMES))
 

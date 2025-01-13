@@ -11,6 +11,7 @@ test_element_to_string() {
 int 
 main(void) {
     std::cout << "========= test_element =========" << std::endl;
+    M1.process();
     test_element_to_string();
     std::cout << "===== test_element: PASSED =====" << std::endl;
 

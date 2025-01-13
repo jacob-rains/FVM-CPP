@@ -29,11 +29,11 @@ all: build test
 
 # Build main executable
 $(EXE): $(EXE_NAME)$(SRC_EXT) $(LIB)
-	$(CXX) $< -I$(INC_DIR) $(addprefix -I,$(EXT_DIR)) -l$(LIB_NAME) -L$(BIN_DIR) -o $@
+	$(CXX) $< $(addprefix -I,$(INC_DIR)) -l$(LIB_NAME) -L$(BIN_DIR) -o $@
 
 # Build object files
 $(OBJS): %$(OBJ_EXT): %$(SRC_EXT) $(HEADERS)
-	$(CXX) -shared -fPIC -c $< -o $@ -I$(INC_DIR) $(addprefix -I,$(EXT_DIR))
+	$(CXX) $(CXXFLAGS) -shared -fPIC -c $< -o $@ -I$(INC_DIR) $(addprefix -I,$(EXT_DIR))
 
 # Build shared library
 $(LIB): $(OBJS)
@@ -42,6 +42,10 @@ $(LIB): $(OBJS)
 clean:
 	rm -f $(CLEAN_TARGETS)
 .PHONY: clean
+
+clean-objs:
+	rm -f $(OBJS)
+.PHONY: clean-objs
 
 clean-all allclean:
 	make -C test clean
@@ -56,7 +60,6 @@ re:	clean build
 .PHONY: re
 
 re-all:	clean-all all
-	make -C test all
 .PHONY: re-all
 
 re-test retest:
@@ -73,5 +76,5 @@ testpy pytest:
 .PHONY: testpy pytest
 
 test tests:
-	@make -C test all
+	make -C test all
 .PHONY: test tests

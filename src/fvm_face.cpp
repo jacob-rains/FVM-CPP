@@ -1,14 +1,20 @@
 #include "fvm_face.hpp"
-#include "fvm_basic.hpp"
+
+#if defined(DEBUG) || defined(FACE_DEBUG)
+#define DMSG(...) std::cout << __VA_ARGS__ << std::endl;
+#else
+#define DMSG(...)
+#endif // DEBUG || FACE_DEBUG
 
 using namespace FVM;
 
 // I/O
 std::string 
 Face::to_string() const {
-    std::string result = "Face " + std::to_string(this->idx) + ": {\n";
-    for (idx_t point_i = 0; point_i < this->points.size(); point_i++) {
-        result += INDENT + this->points[point_i]->to_string() + "\n";
+    std::string result = "Face " + std::to_string(this->idx_) + ": {\n";
+    for (idx_t point_i = 0; point_i < this->size(); point_i++) {
+        DMSG(result)
+        result += INDENT + this->get(point_i).to_string() + "\n";
     }
     return result + "}";
 }
@@ -20,6 +26,11 @@ operator<<(std::ostream& stream, const FVM::Face f) {
 }
 
 // Getters
+const Point& 
+Face::get(const idx_t id) const {
+    return this->mesh_->points()[this->points_[id]];
+}
+
 const Point&
 Face::centroid() const { 
     return this->centroid_; 
@@ -33,6 +44,14 @@ Face::Sf() const {
 double
 Face::area() const { 
     return this->area_; 
+}
+
+// Setters
+void 
+Face::set_mesh(Mesh* msh) {
+    DMSG("In set_mesh: ");
+    DMSG("Queried by " << std::hex << msh);
+    this->mesh_ = msh; 
 }
 
 // Static helper functions
@@ -49,9 +68,9 @@ triangle_centroid_(const Point& p1, const Point& p2, const Point& p3) {
 static Point
 compute_center_(const Face& f) {
     Point result(0, 0, 0);
-    for (idx_t point_i = 0; point_i < f.points.size(); point_i++) {
+    for (idx_t point_i = 0; point_i < f.size(); point_i++) {
         // Less efficient, more stable
-        result += *(f.points[point_i]) / f.points.size();
+        result += f.get(point_i) / f.size();
     }
     return result;
 }
@@ -63,21 +82,21 @@ Face::compute_centroid_and_surface_area_() {
 
     Point center = compute_center_(*this);
 
-    for (idx_t point_i = 0; point_i < this->points.size() - 1; point_i++) {
+    for (idx_t point_i = 0; point_i < this->size() - 1; point_i++) {
         tmp_area = triangle_area_(
-            center, *(this->points[point_i]), *(this->points[point_i + 1])
+            center, this->get(point_i), this->get(point_i + 1)
         );
         this->area_ += tmp_area;
         this->centroid_ += tmp_area * triangle_centroid_(
-            center, *(this->points[point_i]), *(this->points[point_i + 1])
+            center, this->get(point_i), this->get(point_i + 1)
         );
     }
     tmp_area = triangle_area_(
-        center, *(this->points[this->points.size() - 1]), *(this->points[0])
+        center, this->get(this->size() - 1), this->get(0)
     );
     this->area_ += tmp_area;
     this->centroid_ += tmp_area * triangle_centroid_(
-        center, *(this->points[this->points.size() - 1]), *(this->points[0])
+        center, this->get(this->size() - 1), this->get(0)
     );
     this->centroid_ /= this->area_;
 }

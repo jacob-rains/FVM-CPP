@@ -11,6 +11,7 @@ test_mesh_to_string() {
 int 
 main(void) {
     std::cout << "========= test_mesh =========" << std::endl;
+    M1.process();
     test_mesh_to_string();
     std::cout << "===== test_mesh: PASSED =====" << std::endl;
 

@@ -1,15 +1,20 @@
 #include "fvm_element.hpp"
-#include "fvm_basic.hpp"
+
+#if defined(DEBUG) || defined(ELEMENT_DEBUG)
+#define DMSG(...) std::cout << __VA_ARGS__ << std::endl;
+#else
+#define DMSG(...)
+#endif // DEBUG || ELEMENT_DEBUG
 
 using namespace FVM;
 
 // I/O
 std::string 
 Element::to_string() const {
-    std::string result = "Element " + std::to_string(this->idx) + ": {\n";
-    for (idx_t face_i = 0; face_i < this->faces.size(); face_i++) {
+    std::string result = "Element " + std::to_string(this->idx_) + ": {\n";
+    for (idx_t face_i = 0; face_i < this->size(); face_i++) {
         result += INDENT 
-               + "Face " + std::to_string(this->faces[face_i]->idx) + "\n";
+               + "Face " + std::to_string(this->faces_[face_i]) + "\n";
     }
     return result + "}";
 }
@@ -20,18 +25,31 @@ operator<<(std::ostream& stream, const FVM::Element e) {
     return stream;
 }
 
+// Getters
+const Face& 
+Element::get(const idx_t id) const {
+    DMSG("Querying element " + std::to_string(this->idx_) 
+         + " for face " + std::to_string(id));
+    return this->mesh_->faces()[this->faces_[id]];
+}
+
+const Point& 
+Element::get_point(const idx_t id) const {
+    return this->mesh_->points()[this->points_[id]];
+}
+
 // Static helper functions
 static Point
 compute_element_center_(const Element& e) {
     Point result(0, 0, 0);
-    for (idx_t point_i = 0; point_i < e.points().size(); point_i++) {
+    for (idx_t point_i = 0; point_i < e.point_ids().size(); point_i++) {
         // Less efficient, more stable
-        result += *(e.points()[point_i]) / e.points().size();
+        result += e.get_point(point_i) / e.point_ids().size();
     }
     return result;
 }
 
-static inline double
+static FVM_INLINE double
 compute_pyramid_volume_(const Point& p, const Face& f) {
     return dot(f.centroid() - p, f.Sf()) / 3;
 }
@@ -39,13 +57,13 @@ compute_pyramid_volume_(const Point& p, const Face& f) {
 static Point
 compute_pyramid_center_(const Point& p, const Face& f) {
     Point result(0, 0, 0);
-    for (idx_t point_i = 0; point_i < f.points.size(); point_i++) {
-        result += *(f.points[point_i]) / (f.points.size() + 1);
+    for (idx_t point_i = 0; point_i < f.size(); point_i++) {
+        result += f[point_i] / (f.size() + 1);
     }
-    return result + p / (f.points.size() + 1);
+    return result + p / (f.size() + 1);
 }
 
-static inline Point
+static FVM_INLINE Point
 compute_pyramid_centroid_(const Point& p, const Face& f) {
     const Point center = compute_pyramid_center_(p, f);
     return 0.75 * f.centroid() + 0.25 * center;
@@ -58,21 +76,21 @@ Element::compute_centroid_and_volume_() {
     Point tmp_centroid;
 
     Point center = compute_element_center_(*this);
-    for (idx_t face_i = 0; face_i < this->faces.size(); face_i++) {
-        tmp_vol = compute_pyramid_volume_(center, *(this->faces[face_i]));
+    for (idx_t face_i = 0; face_i < this->size(); face_i++) {
+        tmp_vol = compute_pyramid_volume_(center, this->get(face_i));
         this->centroid_ += 
-            tmp_vol * compute_pyramid_centroid_(center, *(this->faces[face_i]));
-        this->volume += tmp_vol;
+            tmp_vol * compute_pyramid_centroid_(center, this->get(face_i));
+        this->volume_ += tmp_vol;
     }
-    this->centroid_ /= this->volume;
+    this->centroid_ /= this->volume_;
 }
 
 void
 Element::collect_points_() {
-    for (idx_t face_i = 0; face_i < this->faces.size(); face_i++) {
-        for (idx_t point_i = 0; point_i < this->faces[face_i]->points.size(); point_i++) {
-            if (contains(this->points_, this->faces[face_i]->points[point_i])) {
-                this->points_.push_back(this->faces[face_i]->points[point_i]);
+    for (idx_t face_i = 0; face_i < this->size(); face_i++) {
+        for (idx_t point_i = 0; point_i < this->get(face_i).size(); point_i++) {
+            if (contains(this->points_, this->get(face_i).point_ids()[point_i])) {
+                this->points_.push_back(this->get(face_i).point_ids()[point_i]);
             }
         }
     }
