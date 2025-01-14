@@ -1,6 +1,9 @@
+// Defined because the fvm_io header doesn't need to be included for these tests
+#define FVM_IO_HPP_
 #include "test_common.hpp"
 
-using namespace FVM;
+using FVM::Point;
+using FVM::is_close;
 
 static void
 test_point_add(void) {

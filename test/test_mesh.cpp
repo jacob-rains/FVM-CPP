@@ -1,6 +1,6 @@
+// Defined because the fvm_io header doesn't need to be included for these tests
+#define FVM_IO_HPP_
 #include "test_common.hpp"
-
-using namespace FVM;
 
 static void
 test_mesh_to_string() {

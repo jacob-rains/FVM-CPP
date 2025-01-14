@@ -37,7 +37,7 @@ $(EXE): $(EXE_NAME)$(SRC_EXT) $(LIB)
 
 # Build object files
 $(OBJS): %$(OBJ_EXT): %$(SRC_EXT) $(HEADERS)
-	$(CXX) $(CXXFLAGS) -shared -fPIC -c $< -o $@ -I$(INC_DIR) $(addprefix -I,$(EXT_DIR))
+	$(CXX) $(CXXFLAGS) -static -c $< -o $@ -I$(INC_DIR) $(addprefix -I,$(EXT_DIR))
 
 # Build shared library
 $(LIB): $(OBJS)
