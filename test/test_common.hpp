@@ -37,4 +37,42 @@ static const FVM::Face& F1 = M1.faces()[0];
 static const FVM::Element& E1 = M1.elements()[0];
 static const FVM::fp_t S1 = 0.7518652694841894;
 
+// Useful helper functions
+template<class T>
+static bool
+vectors_equal(const std::vector<T>& v1, const std::vector<T>& v2) {
+    if (v1.size() != v2.size()) {
+        return false;
+    }
+    for (size_t i = 0; i < v1.size(); i++) {
+        if (v1[i] != v2[i]) {
+            return false;
+        }
+    }
+    return true;
+}
+
+template<class T>
+static bool
+vectors_close(const std::vector<T>& v1, const std::vector<T>& v2) {
+    if (v1.size() != v2.size()) {
+        return false;
+    }
+    for (size_t i = 0; i < v1.size(); i++) {
+        if (!is_close(v1[i], v2[i])) {
+            return false;
+        }
+    }
+    return true;
+}
+
+template<class T>
+static std::ostream&
+operator<<(std::ostream& stream, const std::vector<T> v) {
+    for (const T& v_i : v) {
+        stream << v_i << ",\n";
+    }
+    return stream;
+}
+
 #endif // TEST_COMMON_HPP_

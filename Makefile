@@ -56,6 +56,10 @@ clean-all allclean:
 	make clean
 .PHONY: clean-all allclean
 
+clean-test test-clean cleantest testclean:
+	make -C test clean
+.PHONY: clean-test test-clean cleantest testclean
+
 dmsg:
 	$(info $(CXXFLAGS))
 .PHONY: dmsg
@@ -66,7 +70,7 @@ re:	clean build
 re-all:	clean-all all
 .PHONY: re-all
 
-re-test retest:
+re-test retest: build
 	make -C test clean
 	make -C test all
 .PHONY: re-test retest
@@ -79,6 +83,6 @@ testpy pytest:
 	make -C test testpy
 .PHONY: testpy pytest
 
-test tests:
+test tests: build
 	make -C test all
 .PHONY: test tests

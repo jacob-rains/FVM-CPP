@@ -20,12 +20,12 @@ match_all_regex(const boost::regex& reg, const std::string& text) {
 // Static helper functions
 static bool
 is_start(const std::string line) {
-    return (line[0] == '(') && (line[line.length()-1] == '\n');
+    return (line[0] == '(');
 }
 
 static bool
 is_end(const std::string line) {
-    return (line[0] == ')') && (line[line.length()-1] == '\n');
+    return (line[0] == ')');
 }
 
 static Point
