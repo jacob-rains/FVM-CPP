@@ -47,7 +47,7 @@ compute_element_center_(const Element& e) {
     return result;
 }
 
-static FVM_INLINE double
+static FVM_INLINE fp_t
 compute_pyramid_volume_(const Point& p, const Face& f) {
     return dot(f.centroid() - p, f.Sf()) / 3;
 }
@@ -70,7 +70,7 @@ compute_pyramid_centroid_(const Point& p, const Face& f) {
 // Private method definitions
 void
 Element::compute_centroid_and_volume_() {
-    double tmp_vol;
+    fp_t tmp_vol;
     Point tmp_centroid;
 
     Point center = compute_element_center_(*this);

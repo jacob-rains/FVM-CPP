@@ -9,13 +9,13 @@ namespace FVM {
 
 struct Point {
     // Member variables
-    double x;
-    double y;
-    double z;
+    fp_t x;
+    fp_t y;
+    fp_t z;
 
     // Constructors
     Point() : x(0), y(0), z(0) {}
-    Point(const double x, const double y, const double z)
+    Point(const fp_t x, const fp_t y, const fp_t z)
     : x(x), y(y), z(z) {}
     Point(const Point& p) : x(p.x), y(p.y), z(p.z) {}
 
@@ -26,39 +26,39 @@ struct Point {
     Point operator-() const;
     Point operator+(const Point other) const;
     Point operator-(const Point other) const;
-    Point operator+(const double other) const;
-    Point operator-(const double other) const;
-    Point operator*(const double other) const;
-    Point operator/(const double other) const;
+    Point operator+(const fp_t other) const;
+    Point operator-(const fp_t other) const;
+    Point operator*(const fp_t other) const;
+    Point operator/(const fp_t other) const;
 
     // Operator assignment overloads
     Point& operator+=(const Point other);
     Point& operator-=(const Point other);
-    Point& operator+=(const double other);
-    Point& operator-=(const double other);
-    Point& operator*=(const double other);
-    Point& operator/=(const double other);
+    Point& operator+=(const fp_t other);
+    Point& operator-=(const fp_t other);
+    Point& operator*=(const fp_t other);
+    Point& operator/=(const fp_t other);
 
     // Extrema
-    double max() const;
-    double min() const;
+    fp_t max() const;
+    fp_t min() const;
 };
 
 }
 
 // Right-hand point operator overloads
-extern FVM::Point operator+(const double other, const FVM::Point p);
-extern FVM::Point operator*(const double other, const FVM::Point p);
-extern FVM::Point operator-(const double other, const FVM::Point p);
-extern FVM::Point operator/(const double other, const FVM::Point p);
-extern FVM::Point operator+(const double other, const FVM::Point p);
+extern FVM::Point operator+(const FVM::fp_t other, const FVM::Point p);
+extern FVM::Point operator*(const FVM::fp_t other, const FVM::Point p);
+extern FVM::Point operator-(const FVM::fp_t other, const FVM::Point p);
+extern FVM::Point operator/(const FVM::fp_t other, const FVM::Point p);
+extern FVM::Point operator+(const FVM::fp_t other, const FVM::Point p);
 extern std::ostream& operator<<(std::ostream& stream, const FVM::Point p);
 
 // Vector operations for Points
-extern double dot(const FVM::Point p1, const FVM::Point p2);
+extern FVM::fp_t dot(const FVM::Point p1, const FVM::Point p2);
 extern FVM::Point cross(const FVM::Point p1, const FVM::Point p2);
-extern double norm(const FVM::Point p);
-extern double norm2(const FVM::Point p);
+extern FVM::fp_t norm(const FVM::Point p);
+extern FVM::fp_t norm2(const FVM::Point p);
 extern bool is_close(const FVM::Point p1, const FVM::Point p2);
 
 #endif // FVM_POINT_HPP_

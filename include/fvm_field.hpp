@@ -8,12 +8,14 @@ namespace FVM {
 template<class T>
 struct Field {
     std::string name;
-    T value;
+    std::vector<T> value;
 
-    Field(const std::string name, const T value) : name(name), value(value) {}
+    // Standard constructor
+    Field(const std::string name, const std::vector<T>& value) 
+    : name(name), value(value) {}
 };
 
-typedef Field<double> ScalarField;
+typedef Field<fp_t> ScalarField;
 typedef Field<Point> VectorField;
 
 }

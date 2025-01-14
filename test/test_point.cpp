@@ -4,6 +4,7 @@
 
 using FVM::Point;
 using FVM::is_close;
+using FVM::fp_t;
 
 static void
 test_point_add(void) {
@@ -68,8 +69,8 @@ test_scalar_div(void) {
 
 static void
 test_norm(void) {
-    const double test = norm(P1);
-    const double ans = 0.6751255763147026;
+    const fp_t test = norm(P1);
+    const fp_t ans = 0.6751255763147026;
     TEST_DMSG("test_norm:");
     TEST_DMSG(test);
     assert((int) is_close(test, ans));
@@ -77,8 +78,8 @@ test_norm(void) {
 
 static void
 test_dot(void) {
-    const double test = dot(P1, P2);
-    const double ans = -0.1587155930292082;
+    const fp_t test = dot(P1, P2);
+    const fp_t ans = -0.1587155930292082;
     TEST_DMSG("test_dot:");
     TEST_DMSG(test);
     assert((int) is_close(test, ans));

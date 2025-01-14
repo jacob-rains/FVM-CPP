@@ -39,12 +39,12 @@ public:
     // Get surface area vector of face (must be processed first)
     Point Sf() const;
     // Get area of face (must be processed first)
-    double area() const;
+    fp_t area() const;
     // Get geometric diffusion coefficient
-    FVM_INLINE double
+    FVM_INLINE fp_t
     geometric_diffusion() const { return this->geometric_diffusion_; }
     // Get face weighting factor
-    FVM_INLINE double face_weight() const { return this->face_weight_; }
+    FVM_INLINE fp_t face_weight() const { return this->face_weight_; }
     // Get owner id
     FVM_INLINE idx_t owner_id() const { return this->owner_; }
     // Get neighbor id
@@ -88,12 +88,12 @@ private:
     // Centroid of face, computed in compute_centroid_and_surface_area_()
     Point centroid_ = Point(0, 0, 0);
     // Area of face, computed in compute_centroid_and_surface_area_()
-    double area_ = 0;
+    fp_t area_ = 0;
     /* TODO: Set these */
     // Geometric diffusion coefficient
-    double geometric_diffusion_ = 0;
+    fp_t geometric_diffusion_ = 0;
     // Face weighting factor (contribution of owner element)
-    double face_weight_ = 0;
+    fp_t face_weight_ = 0;
     
     /* Private processors */
     void compute_centroid_and_surface_area_();
@@ -169,7 +169,7 @@ private:
     // Centroid of element, computed in compute_centroid_and_volume_()
     Point centroid_ = Point(0, 0, 0);
     // Volume of element, computed in compute_centroid_and_volume_()
-    double volume_ = 0;
+    fp_t volume_ = 0;
 
     /* Private processors */
     // Collect all points that define element without duplicates.

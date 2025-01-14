@@ -4,6 +4,7 @@
 
 using FVM::Point;
 using FVM::is_close;
+using FVM::fp_t;
 
 static void
 test_face_to_string() {
@@ -22,8 +23,8 @@ test_face_get() {
 
 static void
 test_face_area() {
-    const double test = F1.area();
-    const double ans = 0.9744291238209714;
+    const fp_t test = F1.area();
+    const fp_t ans = 0.9744291238209714;
     TEST_DMSG("test_face_area:");
     TEST_DMSG(test);
     assert((int) is_close(test, ans));

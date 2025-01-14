@@ -13,22 +13,26 @@
 
 namespace FVM {
 
-// Typedefs
+/* Typedefs */
+// Unsigned index type
 typedef std::size_t idx_t;
+// Signed index type
 typedef std::ptrdiff_t sidx_t;
+// Floating-point type
+typedef double fp_t;
 
 // Indent used in to_string functions
 static const std::string INDENT = "\t";
 
 // Squares a number
-static constexpr double
-sqr(const double x) {
+static constexpr fp_t
+sqr(const fp_t x) {
     return x * x;
 }
 
 // Checks if two numbers are close
 static constexpr bool
-is_close(const double x, const double y) {
+is_close(const fp_t x, const fp_t y) {
     return (std::fabs(x - y) < 10 * std::numeric_limits<float>::epsilon());
 }
 

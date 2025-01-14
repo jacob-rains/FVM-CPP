@@ -45,7 +45,7 @@ Point::operator-(const Point other) const {
 }
 
 Point
-Point::operator+(const double other) const {
+Point::operator+(const fp_t other) const {
     return Point(
         this->x + other,
         this->y + other,
@@ -54,7 +54,7 @@ Point::operator+(const double other) const {
 }
 
 Point
-Point::operator-(const double other) const {
+Point::operator-(const fp_t other) const {
     return Point(
         this->x - other,
         this->y - other,
@@ -63,7 +63,7 @@ Point::operator-(const double other) const {
 }
 
 Point
-Point::operator*(const double other) const {
+Point::operator*(const fp_t other) const {
     return Point(
         this->x * other,
         this->y * other,
@@ -72,7 +72,7 @@ Point::operator*(const double other) const {
 }
 
 Point
-Point::operator/(const double other) const {
+Point::operator/(const fp_t other) const {
     return Point(
         this->x / other,
         this->y / other,
@@ -81,17 +81,17 @@ Point::operator/(const double other) const {
 }
 
 Point
-operator+(const double other, const Point p) {
+operator+(const fp_t other, const Point p) {
     return p + other;
 }
 
 Point
-operator*(const double other, const Point p) {
+operator*(const fp_t other, const Point p) {
     return p * other;
 }
 
 Point
-operator-(const double other, const Point p) {
+operator-(const fp_t other, const Point p) {
     return Point(
         other - p.x,
         other - p.y,
@@ -100,7 +100,7 @@ operator-(const double other, const Point p) {
 }
 
 Point
-operator/(const double other, const Point p) {
+operator/(const fp_t other, const Point p) {
     return Point(
         other / p.x,
         other / p.y,
@@ -132,7 +132,7 @@ Point::operator-=(const Point other) {
 }
 
 Point&
-Point::operator+=(const double other) {
+Point::operator+=(const fp_t other) {
     this->x += other;
     this->y += other;
     this->z += other;
@@ -140,7 +140,7 @@ Point::operator+=(const double other) {
 }
 
 Point&
-Point::operator-=(const double other) {
+Point::operator-=(const fp_t other) {
     this->x -= other;
     this->y -= other;
     this->z -= other;
@@ -148,7 +148,7 @@ Point::operator-=(const double other) {
 }
 
 Point&
-Point::operator*=(const double other) {
+Point::operator*=(const fp_t other) {
     this->x *= other;
     this->y *= other;
     this->z *= other;
@@ -156,7 +156,7 @@ Point::operator*=(const double other) {
 }
 
 Point&
-Point::operator/=(const double other) {
+Point::operator/=(const fp_t other) {
     this->x /= other;
     this->y /= other;
     this->z /= other;
@@ -164,18 +164,18 @@ Point::operator/=(const double other) {
 }
 
 // Extrema
-double 
+fp_t 
 Point::max() const {
     return std::max(std::max(this->x, this->y), this->z);
 }
 
-double 
+fp_t 
 Point::min() const {
     return std::min(std::min(this->x, this->y), this->z);
 };
 
 // Vector operations for Points
-double
+fp_t
 dot(const Point p1, const Point p2) {
     return (
         p1.x * p2.x
@@ -193,14 +193,14 @@ cross(const Point p1, const Point p2) {
     );
 }
 
-double
+fp_t
 norm(const Point p) {
     return std::sqrt(norm2(p));
 }
 
-double
+fp_t
 norm2(const Point p) {
-    const double p_max = p.max();
+    const fp_t p_max = p.max();
     return sqr(p_max) * (
         sqr(p.x / p_max)
         + sqr(p.y / p_max)

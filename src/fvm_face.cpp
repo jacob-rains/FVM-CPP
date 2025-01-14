@@ -40,7 +40,7 @@ Face::Sf() const {
     return this->centroid_ * this->area_; 
 }
 
-double
+fp_t
 Face::area() const { 
     return this->area_; 
 }
@@ -52,7 +52,7 @@ Face::set_mesh(Mesh* msh) {
 }
 
 // Static helper functions
-static double
+static fp_t
 triangle_area_(const Point& p1, const Point& p2, const Point& p3) {
     return 0.5 * norm(cross(p2 - p1, p3 - p1));
 }
@@ -75,7 +75,7 @@ compute_center_(const Face& f) {
 // Private method definitions
 void 
 Face::compute_centroid_and_surface_area_() {
-    double tmp_area;
+    fp_t tmp_area;
 
     Point center = compute_center_(*this);
 
