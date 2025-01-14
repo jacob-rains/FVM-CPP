@@ -1,9 +1,9 @@
 #include "fvm_mesh.hpp"
 
 #if defined(DEBUG) || defined(MESH_DEBUG)
-#define DMSG(...) std::cout << __VA_ARGS__ << std::endl;
+    #define DMSG(...) std::cout << __VA_ARGS__ << std::endl;
 #else
-#define DMSG(...)
+    #define DMSG(...)
 #endif // DEBUG || MESH_DEBUG
 
 using namespace FVM;

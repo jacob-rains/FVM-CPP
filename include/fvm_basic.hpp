@@ -8,8 +8,19 @@
 #include <string>
 #include <typeinfo>
 
-// Preprocessor define to turn on/off inlining to compare performance
-#define FVM_INLINE inline
+// If FVM_DISABLE_INLINING is defined, turn off inlining.
+#ifdef FVM_DISABLE_INLINING
+    #define FVM_INLINE
+#else
+    #define FVM_INLINE inline
+#endif // FVM_DISABLE_INLINING
+
+// If FVM_DISABLE_CONSTEXPR is defined, turn off constexpr.
+#ifdef FVM_DISABLE_CONSTEXPR
+    #define FVM_CONSTEXPR
+#else
+    #define FVM_CONSTEXPR constexpr
+#endif // FVM_DISABLE_CONSTEXPR
 
 namespace FVM {
 
@@ -18,20 +29,20 @@ namespace FVM {
 typedef std::size_t idx_t;
 // Signed index type
 typedef std::ptrdiff_t sidx_t;
-// Floating-point type
+// Floating-point type for all floating-point calculations
 typedef double fp_t;
 
 // Indent used in to_string functions
 static const std::string INDENT = "\t";
 
 // Squares a number
-static constexpr fp_t
+static FVM_CONSTEXPR fp_t
 sqr(const fp_t x) {
     return x * x;
 }
 
 // Checks if two numbers are close
-static constexpr bool
+static FVM_CONSTEXPR bool
 is_close(const fp_t x, const fp_t y) {
     return (std::fabs(x - y) < 10 * std::numeric_limits<float>::epsilon());
 }
