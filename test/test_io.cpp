@@ -1,7 +1,10 @@
+// #define PRINT_RESULTS
 #include "test_common.hpp"
 #include "fvm_io.hpp"
 
+using FVM::idx_t;
 using FVM::Point;
+using FVM::Face;
 using FVM::float_pattern;
 
 static const boost::regex float_regex(float_pattern);
@@ -18,6 +21,19 @@ static const std::vector<Point> nonOrthogonal_points = {
     Point(3.5, 1.5, 0),
     Point(2, 0, 0),
     Point(6.75, 5, 0)
+};
+static const std::vector<Face> nonOrthogonal_faces = {
+    Face(0, std::vector<idx_t>{2, 3, 9, 8}),
+    Face(1, std::vector<idx_t>{0, 4, 3, 2, 1}),
+    Face(2, std::vector<idx_t>{2, 3, 5}),
+    Face(3, std::vector<idx_t>{0, 1, 7, 6}),
+    Face(4, std::vector<idx_t>{1, 2, 8, 7}),
+    Face(5, std::vector<idx_t>{3, 4, 10, 9}),
+    Face(6, std::vector<idx_t>{4, 0, 6, 10}),
+    Face(7, std::vector<idx_t>{5, 3, 9, 11}),
+    Face(8, std::vector<idx_t>{2, 5, 11, 8}),
+    Face(9, std::vector<idx_t>{6, 7, 8, 9, 10}),
+    Face(10, std::vector<idx_t>{11, 9, 8})
 };
 
 static bool
@@ -70,16 +86,30 @@ test_read_points_file() {
     const std::vector<Point> result = read_points_file(polyMesh_dir);
     const std::vector<Point>& ans = nonOrthogonal_points;
     bool test = vectors_close(result, ans);
-    
+
     TEST_DMSG(test);
     assert((int) test);
 }
+
+static void
+test_read_faces_file() {
+    const std::string polyMesh_dir = "inputs/nonOrthogonal/constant/polyMesh/";
+    TEST_DMSG("test_read_faces_file:");
+
+    const std::vector<Face> result = read_faces_file(polyMesh_dir);
+    const std::vector<Face>& ans = nonOrthogonal_faces;
+    bool test = vectors_equal(result, ans);
+    TEST_DMSG(test);
+    assert((int) test);
+}
+
 
 int 
 main(void) {
     std::cout << "========= test_io =========" << std::endl;
     test_regex();
     test_read_points_file();
+    test_read_faces_file();
     std::cout << "===== test_io: PASSED =====" << std::endl;
 
     return 0;

@@ -2,8 +2,6 @@
 #ifndef TEST_COMMON_HPP_
 #define TEST_COMMON_HPP_
 
-// #define PRINT_RESULTS
-
 #ifdef PRINT_RESULTS
     #define TEST_DMSG(...) std::cout << __VA_ARGS__ << std::endl;
 #else
@@ -69,9 +67,10 @@ vectors_close(const std::vector<T>& v1, const std::vector<T>& v2) {
 template<class T>
 static std::ostream&
 operator<<(std::ostream& stream, const std::vector<T> v) {
-    for (const T& v_i : v) {
-        stream << v_i << ",\n";
+    for (FVM::idx_t i = 0; i < v.size() - 1; i++) {
+        stream << v[i] << ",\n";
     }
+    stream << v[v.size() - 1];
     return stream;
 }
 

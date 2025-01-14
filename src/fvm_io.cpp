@@ -1,5 +1,6 @@
 #include "fvm_io.hpp"
 
+
 using namespace FVM;
 
 typedef boost::sregex_token_iterator regex_token_it;
@@ -36,6 +37,16 @@ point_from_string_vector(const std::vector<std::string> float_list) {
     return result;
 }
 
+static Face
+face_from_string_vector(const idx_t id, const std::vector<std::string> id_list) {
+    std::vector<idx_t> ids;
+    // Start from i = 1 because the first match is the face size
+    for (idx_t i = 1; i < id_list.size(); i++) {
+        ids.push_back((idx_t) std::stoll(id_list[i]));
+    }
+    return Face(id, ids);
+}
+
 // polyMesh_dir should have trailing /
 std::vector<Point>
 read_points_file(const std::string polyMesh_dir) {
@@ -67,11 +78,41 @@ read_points_file(const std::string polyMesh_dir) {
     }
     return points;
 }
-/* TODO: Implement these */
-// std::vector<Face>
-// read_faces_file(const std::string polyMesh_dir) {
 
-// }
+std::vector<Face>
+read_faces_file(const std::string polyMesh_dir) {
+    std::string line;
+    std::ifstream infile(polyMesh_dir + "faces");
+    std::vector<Face> faces;
+    std::vector<std::string> string_vector;
+
+    if (infile.is_open()) {
+        // Iterate until the start of the data occurs
+        while (std::getline(infile, line)) {
+            if (is_start(line)) {
+                break;
+            }
+        }
+        // Iterate by adding new faces to the output array.  End if the end of
+        // data is reached
+        idx_t face_id = 0;
+        while (std::getline(infile, line)) {
+            if (is_end(line)) {
+                break;
+            } else {
+                string_vector = match_all_regex(float_regex, line);
+                faces.push_back(face_from_string_vector(face_id, string_vector));
+                face_id++;
+            }
+        }
+        infile.close();
+    } else {
+        std::cerr << "Unable to open faces file." << std::endl;
+        throw("Unable to open faces file.");
+    }
+    return faces;
+}
+/* TODO: Implement these */
 // std::vector<idx_t>
 // read_owner_file(const std::string polyMesh_dir) {
 

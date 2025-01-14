@@ -14,7 +14,7 @@ public:
     // Default
     Face() : mesh_(0), idx_(0), points_(0), owner_(0), neighbor_(-1) {}
     // Standard
-    Face(const idx_t id, const std::vector<idx_t>& pts)
+    Face(const idx_t id, const std::vector<idx_t> pts)
     : mesh_(0), idx_(id), points_(pts), owner_(0), neighbor_(-1) {}
     // Copy
     Face(const Face& f) 
@@ -66,6 +66,10 @@ public:
     // Get Point by local index.  Alias of get().
     FVM_INLINE const Point&
     operator[](const idx_t id) const { return this->get(id); }
+    // Equality overloads.  Currently only checks for ID equality
+    bool operator==(const Face& other) const;
+    FVM_INLINE bool
+    operator!=(const Face& other) const { return !(*this == other); }
 
     /* Processor */
     // Process face by computing centroid and surface area
@@ -112,7 +116,7 @@ public:
     // Default
     Element() : mesh_(0), idx_(0), faces_(0) {}
     // Standard
-    Element(const idx_t id, const std::vector<idx_t>& fcs)
+    Element(const idx_t id, const std::vector<idx_t> fcs)
     : mesh_(0), idx_(id), faces_(fcs) {}
     // Copy
     Element(const Element& e) 

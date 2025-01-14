@@ -11,11 +11,11 @@ using namespace FVM;
 // I/O
 std::string 
 Face::to_string() const {
-    std::string result = "Face " + std::to_string(this->idx_) + ": {\n";
-    for (idx_t point_i = 0; point_i < this->size(); point_i++) {
-        result += INDENT + this->get(point_i).to_string() + "\n";
+    std::string result = "Face " + std::to_string(this->idx_) + ": {\n" + INDENT;
+    for (idx_t point_i = 0; point_i < this->size() - 1; point_i++) {
+        result += std::to_string(this->points_[point_i]) + ", ";
     }
-    return result + "}";
+    return result + std::to_string(this->points_[this->size() - 1]) + "\n}";
 }
 
 std::ostream&
@@ -70,6 +70,26 @@ compute_center_(const Face& f) {
         result += f.get(point_i) / f.size();
     }
     return result;
+}
+
+template<class T>
+static bool
+vectors_equal(const std::vector<T>& v1, const std::vector<T>& v2) {
+    if (v1.size() != v2.size()) {
+        return false;
+    }
+    for (size_t i = 0; i < v1.size(); i++) {
+        if (v1[i] != v2[i]) {
+            return false;
+        }
+    }
+    return true;
+}
+
+// Operator overloads
+bool
+Face::operator==(const Face& other) const {
+    return vectors_equal(this->points_, other.points_);
 }
 
 // Private method definitions

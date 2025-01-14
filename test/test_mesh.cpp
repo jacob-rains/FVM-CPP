@@ -1,3 +1,4 @@
+// #define PRINT_RESULTS
 #include "test_common.hpp"
 
 static void

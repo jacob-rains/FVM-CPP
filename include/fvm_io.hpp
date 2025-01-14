@@ -13,7 +13,6 @@ static const std::string float_pattern = "\\d+\\.?\\d*";
 // and return a string vector containing all matches
 
 /* TODO: Implement these */
-// std::vector<Face> read_faces_file(const std::string polyMesh_dir);
 // std::vector<idx_t> read_owner_file(const std::string polyMesh_dir);
 // std::vector<sidx_t> read_neighbor_file(const std::string polyMesh_dir);
 // std::vector<std::string> read_boundary_file(const std::string polyMesh_dir);
@@ -22,6 +21,9 @@ static const std::string float_pattern = "\\d+\\.?\\d*";
 
 extern std::vector<FVM::Point>
 read_points_file(const std::string polyMesh_dir);
+
+extern std::vector<FVM::Face>
+read_faces_file(const std::string polyMesh_dir);
 
 extern std::vector<std::string>
 match_all_regex(const boost::regex& reg, const std::string& text);
