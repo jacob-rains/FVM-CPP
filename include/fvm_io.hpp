@@ -26,6 +26,9 @@ read_owner_file(const std::string polyMesh_dir);
 extern std::vector<FVM::idx_t>
 read_neighbor_file(const std::string polyMesh_dir);
 
+extern FVM::Mesh
+read_polyMesh(const std::string polyMesh_dir);
+
 // Take a regular expression "reg", sample text "text", find all matches,
 // and return a string vector containing all matches
 extern std::vector<std::string>

@@ -36,6 +36,27 @@ Element::get_point(const idx_t id) const {
     return this->mesh_->points()[this->points_[id]];
 }
 
+// Setters
+void 
+Element::add_face(const idx_t id) { 
+    this->faces_.push_back(id);
+    this->face_signs_.push_back(-1);
+}
+
+// Operator overloads
+bool
+Element::operator==(const Element& other) const {
+    if (this->idx_ != other.idx_) {
+        return false;
+    }
+    for (idx_t face_i = 0; face_i < this->size(); face_i++) {
+        if (this->faces_[face_i] != other.faces_[face_i]) {
+            return false;
+        }
+    }
+    return true;
+}
+
 // Static helper functions
 static Point
 compute_element_center_(const Element& e) {
@@ -70,6 +91,8 @@ compute_pyramid_centroid_(const Point& p, const Face& f) {
 // Private method definitions
 void
 Element::compute_centroid_and_volume_() {
+    this->centroid_ = Point(0, 0, 0);
+    this->volume_ = 0;
     fp_t tmp_vol;
     Point tmp_centroid;
 
@@ -84,8 +107,12 @@ Element::compute_centroid_and_volume_() {
 }
 
 void
-Element::collect_points_() {
+Element::collect_points_and_assign_face_signs_() {
     for (idx_t face_i = 0; face_i < this->size(); face_i++) {
+        // If the face is owned by this element, set its sign to +1
+        if (this->idx_ == this->get(face_i).owner_id()) {
+            this->face_signs_[face_i] = 1;
+        }
         for (idx_t point_i = 0; point_i < this->get(face_i).size(); point_i++) {
             if (contains(this->points_, this->get(face_i).point_ids()[point_i])) {
                 this->points_.push_back(this->get(face_i).point_ids()[point_i]);

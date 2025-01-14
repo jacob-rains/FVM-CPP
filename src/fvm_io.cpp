@@ -1,7 +1,6 @@
 #include "fvm_io.hpp"
 
-
-using namespace FVM;
+using namespace FVM; // "fvm_io.hpp"
 
 typedef boost::sregex_token_iterator regex_token_it;
 
@@ -175,6 +174,28 @@ read_neighbor_file(const std::string polyMesh_dir) {
         throw("Unable to open neighbour file.");
     }
     return neighbors;
+}
+
+Mesh
+read_polyMesh(const std::string polyMesh_dir) {
+    const std::vector<Point> points = read_points_file(polyMesh_dir);
+    const std::vector<idx_t> owners = read_owner_file(polyMesh_dir);
+    const std::vector<idx_t> neighbors = read_neighbor_file(polyMesh_dir);
+    const idx_t num_elements = std::max(
+        *(std::max_element(owners.begin(), owners.end())),
+        *(std::max_element(neighbors.begin(), neighbors.end()))
+    );
+    std::vector<Face> faces = read_faces_file(polyMesh_dir);
+    std::vector<Element> elements(num_elements);
+    for (idx_t face_i = 0; face_i < owners.size(); face_i++) {
+        faces[face_i].set_owner(owners[face_i]);
+        elements[owners[face_i]].add_face(face_i);
+    }
+    for (idx_t face_i = 0; face_i < neighbors.size(); face_i++) {
+        faces[face_i].set_neighbor(neighbors[face_i]);
+        elements[neighbors[face_i]].add_face(face_i);
+    }
+    return Mesh(0, points, faces, elements);
 }
 /* TODO: Implement these */
 // std::vector<std::string

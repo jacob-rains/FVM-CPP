@@ -95,6 +95,8 @@ Face::operator==(const Face& other) const {
 // Private method definitions
 void 
 Face::compute_centroid_and_surface_area_() {
+    this->centroid_ = Point(0, 0, 0);
+    this->area_ = 0;
     fp_t tmp_area;
 
     Point center = compute_center_(*this);

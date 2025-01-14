@@ -66,7 +66,7 @@ public:
     // Get Point by local index.  Alias of get().
     FVM_INLINE const Point&
     operator[](const idx_t id) const { return this->get(id); }
-    // Equality overloads.  Currently only checks for ID equality
+    // Equality overloads
     bool operator==(const Face& other) const;
     FVM_INLINE bool
     operator!=(const Face& other) const { return !(*this == other); }
@@ -90,9 +90,9 @@ private:
 
     /* Member variables not normally initialized by constructor */
     // Centroid of face, computed in compute_centroid_and_surface_area_()
-    Point centroid_ = Point(0, 0, 0);
+    Point centroid_;
     // Area of face, computed in compute_centroid_and_surface_area_()
-    fp_t area_ = 0;
+    fp_t area_;
     /* TODO: Set these */
     // Geometric diffusion coefficient
     fp_t geometric_diffusion_ = 0;
@@ -117,11 +117,11 @@ public:
     Element() : mesh_(0), idx_(0), faces_(0) {}
     // Standard
     Element(const idx_t id, const std::vector<idx_t> fcs)
-    : mesh_(0), idx_(id), faces_(fcs) {}
+    : mesh_(0), idx_(id), faces_(fcs), face_signs_(fcs.size(), -1) {}
     // Copy
     Element(const Element& e) 
-    : mesh_(e.mesh_), idx_(e.idx_), faces_(e.faces_), points_(e.points_), 
-      centroid_(e.centroid_), volume_(e.volume_) {}
+    : mesh_(e.mesh_), idx_(e.idx_), faces_(e.faces_), face_signs_(e.face_signs_),
+      points_(e.points_), centroid_(e.centroid_), volume_(e.volume_) {}
 
     /* I/O */
     std::string to_string() const;
@@ -143,22 +143,29 @@ public:
     FVM_INLINE idx_t size() const { return this->faces_.size(); }
     // Get vector of face signs
     FVM_INLINE const std::vector<int>&
-    face_sign() const { return this->face_sign_; }
+    face_signs() const { return this->face_signs_; }
 
     /* Setters */
     // Set pointer to parent mesh
     void set_mesh(Mesh* msh) { this->mesh_ = msh; }
+    // Append face to element's face list
+    void add_face(const idx_t id);
 
     /* Operator overloads */
     // Get Face by local index.  Alias of get().
     FVM_INLINE const Face&
     operator[](const idx_t id) const { return this->get(id); }
+    // Equality overloads
+    bool operator==(const Element& other) const;
+    FVM_INLINE bool
+    operator!=(const Element& other) const { return !(*this == other); }
 
     /* Processor */
     // Process element by collecting all defining points, and then
     // computing centroid and volume
     void 
-    process() { this->collect_points_(); this->compute_centroid_and_volume_(); }
+    process() { this->collect_points_and_assign_face_signs_(); 
+                this->compute_centroid_and_volume_(); }
 
 private:
     /* Member variables */
@@ -168,21 +175,21 @@ private:
     idx_t idx_;
     // List of indices that reference which faces define the element
     std::vector<idx_t> faces_;
+    // Signs of each face.  1 if owner, -1 if neighbor
+    std::vector<int> face_signs_;
 
     /* Member variables not normally initialized by constructor */
     // List of indices that reference which unique points define the element.
     // Computed by collect_points_()
     std::vector<idx_t> points_;
-    // Signs of each face.  1 if owner, -1 if neighbor
-    std::vector<int> face_sign_;
     // Centroid of element, computed in compute_centroid_and_volume_()
-    Point centroid_ = Point(0, 0, 0);
+    Point centroid_;
     // Volume of element, computed in compute_centroid_and_volume_()
-    fp_t volume_ = 0;
+    fp_t volume_;
 
     /* Private processors */
     // Collect all points that define element without duplicates.
-    void collect_points_();
+    void collect_points_and_assign_face_signs_();
     // Compute centroid and volume of element
     void compute_centroid_and_volume_();
 };
@@ -224,6 +231,12 @@ public:
     void set_faces(const std::vector<Face>& faces);
     // Set array of elements
     void set_elements(const std::vector<Element>& elements);
+
+    /* Operator overloads */
+    // Equality overloads
+    bool operator==(const Mesh& other) const;
+    FVM_INLINE bool
+    operator!=(const Mesh& other) const { return !(*this == other); }
 
     /* Processor */
     // Process mesh by processing each face followed by processing each element

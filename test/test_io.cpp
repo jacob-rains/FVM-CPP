@@ -40,7 +40,7 @@ static const std::vector<Face> nonOrthogonal_faces = {
 // Both elements share face 0
 static const std::vector<Element> nonOrthogonal_elements = {
     Element(0, {0, 1, 3, 4, 5, 6, 9}),
-    Element(1, {0, 2, 7, 8})
+    Element(1, {2, 7, 8, 0})
 };
 static const std::vector<idx_t> nonOrthogonal_owners = {
     0, 0, 1, 0, 0, 0, 0, 1, 1, 0, 1
@@ -139,7 +139,6 @@ test_read_neighbor_file() {
     TEST_DMSG(test);
     assert((int) test);
 }
-
 
 int 
 main(void) {

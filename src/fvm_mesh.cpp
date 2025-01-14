@@ -50,6 +50,20 @@ Mesh::set_elements(const std::vector<Element>& elements) {
     this->elements_ = elements; 
 }
 
+// Operator overloads
+bool
+Mesh::operator==(const Mesh& other) const {
+    if (this->idx_ != other.idx_) {
+        return false;
+    }
+    for (idx_t elem_i = 0; elem_i < this->elements_.size(); elem_i++) {
+        if (this->elements_[elem_i] != other.elements_[elem_i]) {
+            return false;
+        }
+    }
+    return true;
+}
+
 // Processing
 void
 Mesh::process_faces_() {
