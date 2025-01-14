@@ -2,6 +2,7 @@
 #ifndef TEST_COMMON_HPP_
 #define TEST_COMMON_HPP_
 
+// Maybe an assert failure could be "Expected X, got Y"
 #ifdef PRINT_RESULTS
     #define TEST_DMSG(...) std::cout << __VA_ARGS__ << std::endl;
 #else
@@ -36,19 +37,6 @@ static const FVM::Element& E1 = M1.elements()[0];
 static const FVM::fp_t S1 = 0.7518652694841894;
 
 // Useful helper functions
-template<class T>
-static bool
-vectors_equal(const std::vector<T>& v1, const std::vector<T>& v2) {
-    if (v1.size() != v2.size()) {
-        return false;
-    }
-    for (size_t i = 0; i < v1.size(); i++) {
-        if (v1[i] != v2[i]) {
-            return false;
-        }
-    }
-    return true;
-}
 
 template<class T>
 static bool

@@ -112,15 +112,71 @@ read_faces_file(const std::string polyMesh_dir) {
     }
     return faces;
 }
+
+std::vector<idx_t>
+read_owner_file(const std::string polyMesh_dir) {
+    std::string line;
+    std::ifstream infile(polyMesh_dir + "owner");
+    std::vector<idx_t> owners;
+    std::vector<std::string> string_vector;
+
+    if (infile.is_open()) {
+        // Iterate until the start of the data occurs
+        while (std::getline(infile, line)) {
+            if (is_start(line)) {
+                break;
+            }
+        }
+        // Iterate by adding new owners to the output array.  End if the end of
+        // data is reached
+        while (std::getline(infile, line)) {
+            if (is_end(line)) {
+                break;
+            } else {
+                string_vector = match_all_regex(float_regex, line);
+                owners.push_back((idx_t) std::stoll(string_vector[0]));
+            }
+        }
+        infile.close();
+    } else {
+        std::cerr << "Unable to open owner file." << std::endl;
+        throw("Unable to open owner file.");
+    }
+    return owners;
+}
+
+std::vector<idx_t>
+read_neighbor_file(const std::string polyMesh_dir) {
+    std::string line;
+    std::ifstream infile(polyMesh_dir + "neighbour");
+    std::vector<idx_t> neighbors;
+    std::vector<std::string> string_vector;
+
+    if (infile.is_open()) {
+        // Iterate until the start of the data occurs
+        while (std::getline(infile, line)) {
+            if (is_start(line)) {
+                break;
+            }
+        }
+        // Iterate by adding new owners to the output array.  End if the end of
+        // data is reached
+        while (std::getline(infile, line)) {
+            if (is_end(line)) {
+                break;
+            } else {
+                string_vector = match_all_regex(float_regex, line);
+                neighbors.push_back((idx_t) std::stoll(string_vector[0]));
+            }
+        }
+        infile.close();
+    } else {
+        std::cerr << "Unable to open neighbour file." << std::endl;
+        throw("Unable to open neighbour file.");
+    }
+    return neighbors;
+}
 /* TODO: Implement these */
-// std::vector<idx_t>
-// read_owner_file(const std::string polyMesh_dir) {
-
-// }
-// std::vector<sidx_t>
-// read_neighbor_file(const std::string polyMesh_dir) {
-
-// }
 // std::vector<std::string
 // read_boundary_file(const std::string polyMesh_dir) {
 

@@ -141,6 +141,9 @@ public:
     point_ids() const { return this->points_; }
     // Get size of element (number of faces)
     FVM_INLINE idx_t size() const { return this->faces_.size(); }
+    // Get vector of face signs
+    FVM_INLINE const std::vector<int>&
+    face_sign() const { return this->face_sign_; }
 
     /* Setters */
     // Set pointer to parent mesh
@@ -170,6 +173,8 @@ private:
     // List of indices that reference which unique points define the element.
     // Computed by collect_points_()
     std::vector<idx_t> points_;
+    // Signs of each face.  1 if owner, -1 if neighbor
+    std::vector<int> face_sign_;
     // Centroid of element, computed in compute_centroid_and_volume_()
     Point centroid_ = Point(0, 0, 0);
     // Volume of element, computed in compute_centroid_and_volume_()

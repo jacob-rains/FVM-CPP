@@ -1,5 +1,5 @@
-#ifndef FVM_UTILS_HPP_
-#define FVM_UTILS_HPP_
+#ifndef FVM_BASIC_HPP_
+#define FVM_BASIC_HPP_
 
 #include <vector>
 #include <algorithm>
@@ -54,7 +54,21 @@ contains(const std::vector<T>& arr, const T val) {
     auto it = std::find(arr.begin(), arr.end(), val);
     return it != arr.end();
 }
+// Checks if two vectors contain the same elements in the same order
+template<class T>
+static bool
+vectors_equal(const std::vector<T>& v1, const std::vector<T>& v2) {
+    if (v1.size() != v2.size()) {
+        return false;
+    }
+    for (size_t i = 0; i < v1.size(); i++) {
+        if (v1[i] != v2[i]) {
+            return false;
+        }
+    }
+    return true;
+}
 
 }
 
-#endif // FVM_UTILS_HPP_
+#endif // FVM_BASIC_HPP_
