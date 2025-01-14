@@ -15,3 +15,5 @@ __pycache__/
 *.lib
 *.pyc
 *.pyd
+*.strings
+*.xxd

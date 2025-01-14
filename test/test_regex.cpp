@@ -15,7 +15,7 @@ print_regex_patterns(std::string file) {
     if (infile.is_open()) {
         while (getline(infile, line)) {
             TEST_DMSG(line);
-            matches = FVM::match_all_regex(float_regex, line);
+            matches = match_all_regex(float_regex, line);
             if (matches.size() > 0) {
                 TEST_DMSG(matches.size() << " matches");
                 for (std::size_t i = 0; i < matches.size(); i++) {
@@ -39,7 +39,7 @@ test_regex() {
     std::string line;
     std::string errmsg;
     bool result;
-    TEST_DMSG("Regex pattern: " << float_pattern);
+    TEST_DMSG("Regex pattern: " << FVM::float_pattern);
     result = print_regex_patterns(filepath + filename);
     assert((int) result);
 }
