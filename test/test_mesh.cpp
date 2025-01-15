@@ -1,16 +1,14 @@
-// #define PRINT_RESULTS
 #include "test_common.hpp"
 
 static void
 test_mesh_to_string() {
-    TEST_DMSG(M1);
+    std::string test = M1.to_string();
 }
 
 int 
 main(void) {
     std::cout << "========= test_mesh =========" << std::endl;
-    test_mesh_to_string();
-    std::cout << "===== test_mesh: PASSED =====" << std::endl;
+    RUN_TEST(test_mesh_to_string);
 
     return 0;
 }

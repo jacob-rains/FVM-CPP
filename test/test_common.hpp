@@ -2,16 +2,10 @@
 #ifndef TEST_COMMON_HPP_
 #define TEST_COMMON_HPP_
 
-// Maybe an assert failure could be "Expected X, got Y"
-#ifdef PRINT_RESULTS
-    #define TEST_DMSG(...) std::cout << __VA_ARGS__ << std::endl;
-#else
-    #define TEST_DMSG(...)
-#endif // PRINT_RESULTS
-
 #include <cassert>
 #include <iostream>
 #include "fvm.hpp"
+#include "testing.hpp"
 
 static FVM::Point P1(-0.6169611, 0.24421754, -0.12454452); // Point 0
 static FVM::Point P2(0.57071717, 0.55995162, -0.45481479); // Point 1
@@ -50,16 +44,6 @@ vectors_close(const std::vector<T>& v1, const std::vector<T>& v2) {
         }
     }
     return true;
-}
-
-template<class T>
-static std::ostream&
-operator<<(std::ostream& stream, const std::vector<T> v) {
-    for (FVM::idx_t i = 0; i < v.size() - 1; i++) {
-        stream << v[i] << ",\n";
-    }
-    stream << v[v.size() - 1];
-    return stream;
 }
 
 #endif // TEST_COMMON_HPP_

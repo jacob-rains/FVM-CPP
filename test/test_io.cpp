@@ -1,4 +1,3 @@
-// #define PRINT_RESULTS
 #include "test_common.hpp"
 #include "fvm_io.hpp"
 
@@ -50,7 +49,7 @@ static const std::vector<idx_t> nonOrthogonal_neighbors = {
 };
 
 static bool
-print_regex_patterns(std::string file) {
+match_regex_patterns(std::string file) {
     std::vector<std::string> matches;
     std::string line;
 
@@ -58,20 +57,10 @@ print_regex_patterns(std::string file) {
     
     if (infile.is_open()) {
         while (std::getline(infile, line)) {
-            TEST_DMSG(line);
             matches = match_all_regex(float_regex, line);
-            if (matches.size() > 0) {
-                TEST_DMSG(matches.size() << " matches");
-                for (std::size_t i = 0; i < matches.size(); i++) {
-                    TEST_DMSG(matches[i]);
-                }
-            } else {
-                TEST_DMSG("No matches");
-            }
         }
         infile.close();
     } else {
-        TEST_DMSG("Unable to open " << file);
         return false;
     }
 
@@ -84,71 +73,56 @@ test_regex() {
     const std::string filename = "regextest.txt";
     bool test;
 
-    TEST_DMSG("Regex pattern: " << FVM::float_pattern);
-    test = print_regex_patterns(filepath + filename);
-    TEST_DMSG("test_regex:");
-    TEST_DMSG(test);
+    test = match_regex_patterns(filepath + filename);
     assert((int) test);
 }
 
 static void
 test_read_points_file() {
     const std::string polyMesh_dir = "inputs/nonOrthogonal/constant/polyMesh/";
-    TEST_DMSG("test_read_points_file:");
 
     const std::vector<Point> result = read_points_file(polyMesh_dir);
     const std::vector<Point>& ans = nonOrthogonal_points;
     bool test = vectors_close(result, ans);
 
-    TEST_DMSG(test);
     assert((int) test);
 }
 
 static void
 test_read_faces_file() {
     const std::string polyMesh_dir = "inputs/nonOrthogonal/constant/polyMesh/";
-    TEST_DMSG("test_read_faces_file:");
 
     const std::vector<Face> result = read_faces_file(polyMesh_dir);
     const std::vector<Face>& ans = nonOrthogonal_faces;
-    bool test = vectors_equal(result, ans);
-    TEST_DMSG(test);
-    assert((int) test);
+    assert_equal(result, ans);
 }
 
 static void
 test_read_owner_file() {
     const std::string polyMesh_dir = "inputs/nonOrthogonal/constant/polyMesh/";
-    TEST_DMSG("test_read_owner_file:");
 
     const std::vector<idx_t> result = read_owner_file(polyMesh_dir);
     const std::vector<idx_t>& ans = nonOrthogonal_owners;
-    bool test = vectors_equal(result, ans);
-    TEST_DMSG(test);
-    assert((int) test);
+    assert_equal(result, ans);
 }
 
 static void
 test_read_neighbor_file() {
     const std::string polyMesh_dir = "inputs/nonOrthogonal/constant/polyMesh/";
-    TEST_DMSG("test_read_neighbor_file:");
 
     const std::vector<idx_t> result = read_neighbor_file(polyMesh_dir);
     const std::vector<idx_t>& ans = nonOrthogonal_neighbors;
-    bool test = vectors_equal(result, ans);
-    TEST_DMSG(test);
-    assert((int) test);
+    assert_equal(result, ans);
 }
 
 int 
 main(void) {
     std::cout << "========= test_io =========" << std::endl;
-    test_regex();
-    test_read_points_file();
-    test_read_faces_file();
-    test_read_owner_file();
-    test_read_neighbor_file();
-    std::cout << "===== test_io: PASSED =====" << std::endl;
+    RUN_TEST(test_regex);
+    RUN_TEST(test_read_points_file);
+    RUN_TEST(test_read_faces_file);
+    RUN_TEST(test_read_owner_file);
+    RUN_TEST(test_read_neighbor_file);
 
     return 0;
 }

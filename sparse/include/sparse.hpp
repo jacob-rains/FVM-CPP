@@ -32,8 +32,13 @@ public:
 
     /* Getters */
     inline const T&
-    get(const size_t row, const size_t col) const {
+    get(const size_t row, const size_t col) {
         return this->mat_[sub_2_ind(row, col, this->ncols_)];
+    }
+
+    inline std::pair<size_t, size_t> 
+    shape() const {
+        return std::make_pair(this->nrows_, this->ncols_);
     }
 
     /* Setters */
@@ -41,6 +46,14 @@ public:
     set(const size_t row, const size_t col, const T value) {
         this->mat_[sub_2_ind(row, col, this->ncols_)] = value;
     }
+
+    inline void 
+    transpose() {
+        std::swap(this->nrows_, this->ncols_);
+    }
+
+    /* Operator overloads */
+    std::vector<T> operator*(const std::vector<T>& other) const;
 
     /* I/O */
     std::string to_string() const;
@@ -53,6 +66,21 @@ private:
 }; // class Matrix
 
 /* IMPLEMENTATION */
+
+// Operator overloads
+template<class T>
+std::vector<T>
+Matrix<T>::operator*(const std::vector<T>& other) const {
+    size_t row, col;
+    std::vector<T> result(this->nrows_, 0);
+    for (auto element : this->mat_) {
+        std::tie(row, col) = ind_2_sub(element.first, this->ncols_);
+        result[row] += element.second * other[col];
+    }
+    return result;
+}
+
+// I/O
 template<class T>
 std::string
 Matrix<T>::to_string() const {
