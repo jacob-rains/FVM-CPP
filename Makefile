@@ -86,3 +86,7 @@ testpy pytest:
 test tests: build
 	make -C test all
 .PHONY: test tests
+
+sparse:
+	make -C sparse
+.PHONY: sparse
