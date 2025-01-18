@@ -40,7 +40,7 @@ $(OBJS): %$(OBJ_EXT): %$(SRC_EXT) $(HEADERS)
 	$(CXX) $(CXXFLAGS) -static -c $< -o $@ -I$(INC_DIR) $(addprefix -I,$(EXT_DIR))
 
 # Build shared library
-$(LIB): $(OBJS)
+$(LIB): makedirs $(OBJS)
 	$(AR) $(ARFLAGS) $@ $(OBJS)
 
 clean:
@@ -63,6 +63,10 @@ clean-test test-clean cleantest testclean:
 dmsg:
 	$(info $(CXXFLAGS))
 .PHONY: dmsg
+
+makedirs:
+	@mkdir -p $(BIN_DIR)
+.PHONY: makedirs
 
 re:	clean build
 .PHONY: re

@@ -24,7 +24,7 @@ CLEAN_TARGETS := $(TESTS)
 all: $(TESTS) run
 .PHONY:
 
-$(TESTS): $(OUT_DIR)/%: %.cpp $(LIBS) $(TEST_HEADERS)
+$(TESTS): $(OUT_DIR)/%: %.cpp makedirs $(LIBS) $(TEST_HEADERS)
 	$(CXX) $(CXXFLAGS) $< -o $@ \
 	-I$(INC_DIR) -L$(BIN_DIR) $(addprefix -l,$(LIBNAMES))
 
@@ -35,6 +35,10 @@ clean:
 dmsg:
 	$(info $(TESTS))
 .PHONY: dmsg
+
+makedirs:
+	@mkdir -p $(OUT_DIR)
+.PHONY: makedirs
 
 run:
 	$(foreach test,$(TESTS),$(test);)
