@@ -7,7 +7,7 @@
 
 namespace FVM {
 
-static const std::string float_pattern = "\\d+\\.?\\d*";
+static const std::string FLOAT_PATTERN = "\\d+\\.?\\d*";
 
 /* TODO: Implement these */
 // std::vector<std::string> read_boundary_file(const std::string polyMesh_dir);

@@ -1,15 +1,16 @@
 #include "test_common.hpp"
 #include "fvm_io.hpp"
 
-using FVM::idx_t;
-using FVM::Point;
-using FVM::Face;
-using FVM::Element;
-using FVM::float_pattern;
+using FVM::idx_t;         // fvm.hpp
+using FVM::Point;         // fvm.hpp
+using FVM::Face;          // fvm.hpp
+using FVM::Element;       // fvm.hpp
+using FVM::FLOAT_PATTERN; // fvm_io.hpp
 using FVM::vectors_equal;
 
-static const boost::regex float_regex(float_pattern);
-static const std::vector<Point> nonOrthogonal_points = {  
+static const boost::regex FLOAT_REGEX(FLOAT_PATTERN);
+static const std::string POLYMESH_DIR = "inputs/nonOrthogonal/constant/polyMesh/";
+static const std::vector<Point> NONORTHOGONAL_POINTS = {  
     Point(0, 1, 1),
     Point(0.5, 3, 1),
     Point(2.5, 4, 1),
@@ -23,7 +24,7 @@ static const std::vector<Point> nonOrthogonal_points = {
     Point(2, 0, 0),
     Point(6.75, 5, 0)
 };
-static const std::vector<Face> nonOrthogonal_faces = {
+static const std::vector<Face> NONORTHOGONAL_FACES = {
     Face(0, {2, 3, 9, 8}),
     Face(1, {0, 4, 3, 2, 1}),
     Face(2, {2, 3, 5}),
@@ -37,14 +38,14 @@ static const std::vector<Face> nonOrthogonal_faces = {
     Face(10, {11, 9, 8})
 };
 // Both elements share face 0
-static const std::vector<Element> nonOrthogonal_elements = {
+static const std::vector<Element> NONORTHOGONAL_ELEMENTS = {
     Element(0, {0, 1, 3, 4, 5, 6, 9}),
     Element(1, {2, 7, 8, 0})
 };
-static const std::vector<idx_t> nonOrthogonal_owners = {
+static const std::vector<idx_t> NONORTHOGONAL_OWNERS = {
     0, 0, 1, 0, 0, 0, 0, 1, 1, 0, 1
 };
-static const std::vector<idx_t> nonOrthogonal_neighbors = {
+static const std::vector<idx_t> NONORTHOGONAL_NEIGHBORS = {
     1
 };
 
@@ -57,7 +58,7 @@ match_regex_patterns(std::string file) {
     
     if (infile.is_open()) {
         while (std::getline(infile, line)) {
-            matches = match_all_regex(float_regex, line);
+            matches = match_all_regex(FLOAT_REGEX, line);
         }
         infile.close();
     } else {
@@ -79,10 +80,8 @@ test_regex() {
 
 static void
 test_read_points_file() {
-    const std::string polyMesh_dir = "inputs/nonOrthogonal/constant/polyMesh/";
-
-    const std::vector<Point> result = read_points_file(polyMesh_dir);
-    const std::vector<Point>& ans = nonOrthogonal_points;
+    const std::vector<Point> result = read_points_file(POLYMESH_DIR);
+    const std::vector<Point>& ans = NONORTHOGONAL_POINTS;
     bool test = vectors_close(result, ans);
 
     assert((int) test);
@@ -90,28 +89,22 @@ test_read_points_file() {
 
 static void
 test_read_faces_file() {
-    const std::string polyMesh_dir = "inputs/nonOrthogonal/constant/polyMesh/";
-
-    const std::vector<Face> result = read_faces_file(polyMesh_dir);
-    const std::vector<Face>& ans = nonOrthogonal_faces;
+    const std::vector<Face> result = read_faces_file(POLYMESH_DIR);
+    const std::vector<Face>& ans = NONORTHOGONAL_FACES;
     assert_equal(result, ans);
 }
 
 static void
 test_read_owner_file() {
-    const std::string polyMesh_dir = "inputs/nonOrthogonal/constant/polyMesh/";
-
-    const std::vector<idx_t> result = read_owner_file(polyMesh_dir);
-    const std::vector<idx_t>& ans = nonOrthogonal_owners;
+    const std::vector<idx_t> result = read_owner_file(POLYMESH_DIR);
+    const std::vector<idx_t>& ans = NONORTHOGONAL_OWNERS;
     assert_equal(result, ans);
 }
 
 static void
 test_read_neighbor_file() {
-    const std::string polyMesh_dir = "inputs/nonOrthogonal/constant/polyMesh/";
-
-    const std::vector<idx_t> result = read_neighbor_file(polyMesh_dir);
-    const std::vector<idx_t>& ans = nonOrthogonal_neighbors;
+    const std::vector<idx_t> result = read_neighbor_file(POLYMESH_DIR);
+    const std::vector<idx_t>& ans = NONORTHOGONAL_NEIGHBORS;
     assert_equal(result, ans);
 }
 

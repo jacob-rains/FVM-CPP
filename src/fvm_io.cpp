@@ -4,7 +4,7 @@ using namespace FVM; // "fvm_io.hpp"
 
 typedef boost::sregex_token_iterator regex_token_it;
 
-static const boost::regex float_regex(float_pattern);
+static const boost::regex FLOAT_REGEX(FLOAT_PATTERN);
 
 std::vector<std::string>
 match_all_regex(const boost::regex& reg, const std::string& text) {
@@ -66,7 +66,7 @@ read_points_file(const std::string polyMesh_dir) {
             if (is_end(line)) {
                 break;
             } else {
-                string_vector = match_all_regex(float_regex, line);
+                string_vector = match_all_regex(FLOAT_REGEX, line);
                 points.push_back(point_from_string_vector(string_vector));
             }
         }
@@ -99,7 +99,7 @@ read_faces_file(const std::string polyMesh_dir) {
             if (is_end(line)) {
                 break;
             } else {
-                string_vector = match_all_regex(float_regex, line);
+                string_vector = match_all_regex(FLOAT_REGEX, line);
                 faces.push_back(face_from_string_vector(face_id, string_vector));
                 face_id++;
             }
@@ -132,7 +132,7 @@ read_owner_file(const std::string polyMesh_dir) {
             if (is_end(line)) {
                 break;
             } else {
-                string_vector = match_all_regex(float_regex, line);
+                string_vector = match_all_regex(FLOAT_REGEX, line);
                 owners.push_back((idx_t) std::stoll(string_vector[0]));
             }
         }
@@ -164,7 +164,7 @@ read_neighbor_file(const std::string polyMesh_dir) {
             if (is_end(line)) {
                 break;
             } else {
-                string_vector = match_all_regex(float_regex, line);
+                string_vector = match_all_regex(FLOAT_REGEX, line);
                 neighbors.push_back((idx_t) std::stoll(string_vector[0]));
             }
         }
