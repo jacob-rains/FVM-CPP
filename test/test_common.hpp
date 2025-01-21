@@ -23,9 +23,11 @@ static FVM::Element tmp_E1(0, E1_vec);
 static std::vector<FVM::Point> points = {P1, P2, P3, P4};
 static std::vector<FVM::Face> faces = {tmp_F1};
 static std::vector<FVM::Element> elements = {tmp_E1};
+static std::vector<FVM::idx_t> owners = {0};
+static std::vector<FVM::idx_t> neighbors = {1};
 
 // Construct mesh
-static FVM::Mesh M1(3, points, faces, elements);
+static FVM::Mesh M1(3, points, faces, elements, owners, neighbors);
 static const FVM::Face& F1 = M1.faces()[0];
 static const FVM::Element& E1 = M1.elements()[0];
 static const FVM::fp_t S1 = 0.7518652694841894;
