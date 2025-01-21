@@ -17,7 +17,6 @@ struct Point {
     Point() : x(0), y(0), z(0) {}
     Point(const fp_t x, const fp_t y, const fp_t z)
     : x(x), y(y), z(z) {}
-    Point(const Point& p) : x(p.x), y(p.y), z(p.z) {}
 
     // I/O
     std::string to_string() const;
@@ -44,7 +43,7 @@ struct Point {
     fp_t min() const;
 };
 
-}
+} // namespace FVM
 
 // Right-hand point operator overloads
 extern FVM::Point operator+(const FVM::fp_t other, const FVM::Point p);

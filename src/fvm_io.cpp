@@ -195,7 +195,7 @@ read_polyMesh(const std::string polyMesh_dir) {
         faces[face_i].set_neighbor(neighbors[face_i]);
         elements[neighbors[face_i]].add_face(face_i);
     }
-    return Mesh(0, points, faces, elements);
+    return Mesh(0, points, faces, elements, owners, neighbors);
 }
 /* TODO: Implement these */
 // std::vector<std::string

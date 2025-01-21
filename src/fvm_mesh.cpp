@@ -50,6 +50,16 @@ Mesh::set_elements(const std::vector<Element>& elements) {
     this->elements_ = elements; 
 }
 
+void
+Mesh::set_owner_ids(const std::vector<idx_t>& owner_ids) {
+    this->owner_ids_ = owner_ids;
+}
+
+void
+Mesh::set_neighbor_ids(const std::vector<idx_t>& neighbor_ids) {
+    this->neighbor_ids_ = neighbor_ids;
+}
+
 // Operator overloads
 bool
 Mesh::operator==(const Mesh& other) const {

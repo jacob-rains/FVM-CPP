@@ -16,10 +16,6 @@ public:
     // Standard
     Face(const idx_t id, const std::vector<idx_t> pts)
     : mesh_(0), idx_(id), points_(pts), owner_(0), neighbor_(-1) {}
-    // Copy
-    Face(const Face& f) 
-    : mesh_(f.mesh_), idx_(f.idx_), points_(f.points_), owner_(f.owner_), 
-      neighbor_(f.neighbor_), centroid_(f.centroid_), area_(f.area_) {}
 
     /* I/O */
     std::string to_string() const;
@@ -118,10 +114,6 @@ public:
     // Standard
     Element(const idx_t id, const std::vector<idx_t> fcs)
     : mesh_(0), idx_(id), faces_(fcs), face_signs_(fcs.size(), -1) {}
-    // Copy
-    Element(const Element& e) 
-    : mesh_(e.mesh_), idx_(e.idx_), faces_(e.faces_), face_signs_(e.face_signs_),
-      points_(e.points_), centroid_(e.centroid_), volume_(e.volume_) {}
 
     /* I/O */
     std::string to_string() const;
@@ -201,9 +193,11 @@ public:
     Mesh() : idx_(0), points_(0), faces_(0), elements_(0) {}
     // Standard
     Mesh(const idx_t idx, const std::vector<Point>& pts,
-         const std::vector<Face>& fcs, const std::vector<Element>& elems)
-    : idx_(idx), points_(pts), faces_(fcs), elements_(elems)
-      { this->process(); }
+         const std::vector<Face>& fcs, const std::vector<Element>& elems,
+         const std::vector<idx_t>& owner_ids, 
+         const std::vector<idx_t>& neighbor_ids) : idx_(idx), points_(pts), 
+      faces_(fcs), elements_(elems), owner_ids_(owner_ids), 
+      neighbor_ids_(neighbor_ids) { this->process(); }
 
     /* I/O */
     std::string to_string() const;
@@ -223,6 +217,12 @@ public:
     // Get array of elements
     FVM_INLINE const std::vector<Element>&
     elements() const { return this->elements_; }
+    // Get array of elements
+    FVM_INLINE const std::vector<idx_t>&
+    owner_ids() const { return this->owner_ids_; }
+    // Get array of elements
+    FVM_INLINE const std::vector<idx_t>&
+    neighbor_ids() const { return this->neighbor_ids_; }
 
     /* Setters */
     // Set array of points
@@ -231,6 +231,10 @@ public:
     void set_faces(const std::vector<Face>& faces);
     // Set array of elements
     void set_elements(const std::vector<Element>& elements);
+    // Set array of owners
+    void set_owner_ids(const std::vector<idx_t>& owner_ids);
+    // Set array of neighbors
+    void set_neighbor_ids(const std::vector<idx_t>& neighbor_ids);
 
     /* Operator overloads */
     // Equality overloads
@@ -252,6 +256,9 @@ private:
     std::vector<Face> faces_;
     // Array of elements that define the mesh
     std::vector<Element> elements_;
+    // Array of indices for owners and neighbors (just in case for now)
+    std::vector<idx_t> owner_ids_;
+    std::vector<idx_t> neighbor_ids_;
 
     /* Private processors */
     // Processes each child face
