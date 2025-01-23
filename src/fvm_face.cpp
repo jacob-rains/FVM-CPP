@@ -119,3 +119,12 @@ Face::compute_centroid_and_surface_area_() {
     );
     this->centroid_ /= this->area_;
 }
+
+
+void
+Face::process_owners_neighbors_() {
+    this->owner_ = this->mesh_->owner_ids()[this->idx_];
+    if (this->idx_ < this->mesh_->neighbor_ids().size()) {
+        this->neighbor_ = this->mesh_->neighbor_ids()[this->idx_];
+    }
+}

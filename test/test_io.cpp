@@ -41,7 +41,7 @@ static const std::vector<Face> NONORTHOGONAL_FACES = {
 // Both elements share face 0
 static const std::vector<Element> NONORTHOGONAL_ELEMENTS = {
     Element(0, {0, 1, 3, 4, 5, 6, 9}),
-    Element(1, {2, 7, 8, 0})
+    Element(1, {2, 7, 8, 10, 0})
 };
 static const std::vector<idx_t> NONORTHOGONAL_OWNERS = {
     0, 0, 1, 0, 0, 0, 0, 1, 1, 0, 1
@@ -50,9 +50,14 @@ static const std::vector<idx_t> NONORTHOGONAL_NEIGHBORS = {
     1
 };
 
-static Mesh NONORTHOGONAL_MESH(0, NONORTHOGONAL_POINTS, NONORTHOGONAL_FACES,
-                               NONORTHOGONAL_ELEMENTS, NONORTHOGONAL_OWNERS,
-                               NONORTHOGONAL_NEIGHBORS);
+static const Mesh NONORTHOGONAL_MESH(
+    0,
+    NONORTHOGONAL_POINTS, 
+    NONORTHOGONAL_FACES,
+    NONORTHOGONAL_ELEMENTS, 
+    NONORTHOGONAL_OWNERS,
+    NONORTHOGONAL_NEIGHBORS
+);
 
 static bool
 match_regex_patterns(std::string file) {

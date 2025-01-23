@@ -69,7 +69,8 @@ public:
 
     /* Processor */
     // Process face by computing centroid and surface area
-    void process() { this->compute_centroid_and_surface_area_(); }
+    void process() { this->process_owners_neighbors_();
+                     this->compute_centroid_and_surface_area_(); }
 
 private:
     /* Member variables */
@@ -97,6 +98,7 @@ private:
     
     /* Private processors */
     void compute_centroid_and_surface_area_();
+    void process_owners_neighbors_();
 
     /* TODO: Implement these */
     // Compute geometric diffusion coefficient 
@@ -140,6 +142,8 @@ public:
     /* Setters */
     // Set pointer to parent mesh
     void set_mesh(Mesh* msh) { this->mesh_ = msh; }
+    // Set index
+    void set_idx(const idx_t id) { this->idx_ = id; }
     // Append face to element's face list
     void add_face(const idx_t id);
 

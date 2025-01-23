@@ -28,6 +28,7 @@ is_end(const std::string line) {
     return (line[0] == ')');
 }
 
+// Create a Point object from a list of three float values in string format
 static Point
 point_from_string_vector(const std::vector<std::string> float_list) {
     Point result((fp_t) std::stod(float_list[0]),
@@ -178,21 +179,28 @@ read_neighbor_file(const std::string polyMesh_dir) {
 
 Mesh
 read_polyMesh(const std::string polyMesh_dir) {
+    // Read points, owner, and neighbors, and faces files
     const std::vector<Point> points = read_points_file(polyMesh_dir);
     const std::vector<idx_t> owners = read_owner_file(polyMesh_dir);
     const std::vector<idx_t> neighbors = read_neighbor_file(polyMesh_dir);
+    const std::vector<Face> faces = read_faces_file(polyMesh_dir);
+    // Compute number of elements in mesh
     const idx_t num_elements = std::max(
         *(std::max_element(owners.begin(), owners.end())),
         *(std::max_element(neighbors.begin(), neighbors.end()))
-    );
-    std::vector<Face> faces = read_faces_file(polyMesh_dir);
+    ) + 1;
+    // Create element vector
     std::vector<Element> elements(num_elements);
+    // Set each element index
+    for (idx_t elem_i = 0; elem_i < elements.size(); elem_i++) {
+        elements[elem_i].set_idx(elem_i);
+    }
+    // Assign faces to owner elements
     for (idx_t face_i = 0; face_i < owners.size(); face_i++) {
-        faces[face_i].set_owner(owners[face_i]);
         elements[owners[face_i]].add_face(face_i);
     }
+    // Assign faces to neighbor elements
     for (idx_t face_i = 0; face_i < neighbors.size(); face_i++) {
-        faces[face_i].set_neighbor(neighbors[face_i]);
         elements[neighbors[face_i]].add_face(face_i);
     }
     return Mesh(0, points, faces, elements, owners, neighbors);
