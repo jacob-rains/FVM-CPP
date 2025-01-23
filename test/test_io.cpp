@@ -1,3 +1,6 @@
+#ifndef TEST_IO_CPP_
+#define TEST_IO_CPP_
+
 #include "test_common.hpp"
 #include "fvm_io.hpp"
 
@@ -139,3 +142,5 @@ main(void) {
     return 0;
 }
 #endif // TEST_EXCLUDE_MAIN
+
+#endif // TEST_IO_CPP_

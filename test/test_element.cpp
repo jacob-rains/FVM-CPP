@@ -1,3 +1,6 @@
+#ifndef TEST_ELEMENT_CPP_
+#define TEST_ELEMENT_CPP_
+
 #include "test_common.hpp"
 
 static void
@@ -18,3 +21,5 @@ main(void) {
     return 0;
 }
 #endif // TEST_EXCLUDE_MAIN
+
+#endif // TEST_ELEMENT_CPP_

@@ -1,3 +1,6 @@
+#ifndef TEST_POINT_CPP_
+#define TEST_POINT_CPP_
+
 #include "test_common.hpp"
 
 using FVM::Point;
@@ -93,3 +96,5 @@ main(void) {
     return 0;
 }
 #endif // TEST_EXCLUDE_MAIN
+
+#endif // TEST_POINT_CPP_

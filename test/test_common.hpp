@@ -2,8 +2,6 @@
 #ifndef TEST_COMMON_HPP_
 #define TEST_COMMON_HPP_
 
-#include <cassert>
-#include <iostream>
 #include "fvm.hpp"
 #include "testing.hpp"
 
