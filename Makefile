@@ -40,7 +40,8 @@ $(OBJS): %$(OBJ_EXT): %$(SRC_EXT) $(HEADERS)
 	$(CXX) $(CXXFLAGS) -static -c $< -o $@ -I$(INC_DIR) $(addprefix -I,$(EXT_DIR))
 
 # Build shared library
-$(LIB): makedirs $(OBJS)
+$(LIB): $(OBJS)
+	@make makedirs
 	$(AR) $(ARFLAGS) $@ $(OBJS)
 
 clean:

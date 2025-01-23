@@ -1,11 +1,12 @@
 #include "test_common.hpp"
 #include "fvm_io.hpp"
 
-using FVM::idx_t;         // fvm.hpp
-using FVM::Point;         // fvm.hpp
-using FVM::Face;          // fvm.hpp
-using FVM::Element;       // fvm.hpp
-using FVM::FLOAT_PATTERN; // fvm_io.hpp
+using FVM::idx_t;           // fvm.hpp
+using FVM::Point;           // fvm.hpp
+using FVM::Face;            // fvm.hpp
+using FVM::Element;         // fvm.hpp
+using FVM::Mesh;            // fvm.hpp
+using FVM::FLOAT_PATTERN;   // fvm_io.hpp
 using FVM::vectors_equal;
 
 static const boost::regex FLOAT_REGEX(FLOAT_PATTERN);
@@ -49,6 +50,10 @@ static const std::vector<idx_t> NONORTHOGONAL_NEIGHBORS = {
     1
 };
 
+static Mesh NONORTHOGONAL_MESH(0, NONORTHOGONAL_POINTS, NONORTHOGONAL_FACES,
+                               NONORTHOGONAL_ELEMENTS, NONORTHOGONAL_OWNERS,
+                               NONORTHOGONAL_NEIGHBORS);
+
 static bool
 match_regex_patterns(std::string file) {
     std::vector<std::string> matches;
@@ -82,9 +87,7 @@ static void
 test_read_points_file() {
     const std::vector<Point> result = read_points_file(POLYMESH_DIR);
     const std::vector<Point>& ans = NONORTHOGONAL_POINTS;
-    bool test = vectors_close(result, ans);
-
-    assert((int) test);
+    assert_close(result, ans);
 }
 
 static void
@@ -108,14 +111,28 @@ test_read_neighbor_file() {
     assert_equal(result, ans);
 }
 
-int 
-main(void) {
+static void
+test_read_polyMesh() {
+    const Mesh result = read_polyMesh(POLYMESH_DIR);
+    const Mesh& ans = NONORTHOGONAL_MESH;
+    assert_equal(result, ans);
+}
+
+static void
+test_io() {
     std::cout << "========= test_io =========" << std::endl;
     RUN_TEST(test_regex);
     RUN_TEST(test_read_points_file);
     RUN_TEST(test_read_faces_file);
     RUN_TEST(test_read_owner_file);
     RUN_TEST(test_read_neighbor_file);
+    RUN_TEST(test_read_polyMesh);
+}
 
+#ifndef TEST_EXCLUDE_MAIN
+int
+main(void) {
+    test_io();
     return 0;
 }
+#endif // TEST_EXCLUDE_MAIN

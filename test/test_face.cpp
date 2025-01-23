@@ -37,8 +37,8 @@ test_face_Sf(void) {
     assert_close(test, ans);
 }
 
-int 
-main(void) {
+static void
+test_face() {
     std::cout << "========= test_face =========" << std::endl;
     RUN_TEST(test_face_to_string);
     RUN_TEST(test_face_get);
@@ -46,6 +46,12 @@ main(void) {
     RUN_TEST(test_face_area);
     RUN_TEST(test_face_centroid);
     RUN_TEST(test_face_Sf);
+}
 
+#ifndef TEST_EXCLUDE_MAIN
+int 
+main(void) {
+    test_face();
     return 0;
 }
+#endif // TEST_EXCLUDE_MAIN

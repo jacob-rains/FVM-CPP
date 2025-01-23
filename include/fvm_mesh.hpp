@@ -195,7 +195,8 @@ public:
     Mesh(const idx_t idx, const std::vector<Point>& pts,
          const std::vector<Face>& fcs, const std::vector<Element>& elems,
          const std::vector<idx_t>& owner_ids, 
-         const std::vector<idx_t>& neighbor_ids) : idx_(idx), points_(pts), 
+         const std::vector<idx_t>& neighbor_ids) 
+    : idx_(idx), points_(pts), 
       faces_(fcs), elements_(elems), owner_ids_(owner_ids), 
       neighbor_ids_(neighbor_ids) { this->process(); }
 

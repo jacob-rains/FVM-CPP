@@ -1,9 +1,9 @@
 # C++ Compiler + flags
 CXX := g++
 ifeq ($(DEBUG),1)
-	CXXFLAGS = -Wall -Wextra -O3
-else
 	CXXFLAGS = -Wall -Wextra -ggdb
+else
+	CXXFLAGS = -Wall -Wextra -O3
 endif
 
 # Archiver + flags

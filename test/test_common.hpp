@@ -27,25 +27,9 @@ static std::vector<FVM::idx_t> owners = {0};
 static std::vector<FVM::idx_t> neighbors = {1};
 
 // Construct mesh
-static FVM::Mesh M1(3, points, faces, elements, owners, neighbors);
+static FVM::Mesh M1(0, points, faces, elements, owners, neighbors);
 static const FVM::Face& F1 = M1.faces()[0];
 static const FVM::Element& E1 = M1.elements()[0];
 static const FVM::fp_t S1 = 0.7518652694841894;
-
-// Useful helper functions
-
-template<class T>
-static bool
-vectors_close(const std::vector<T>& v1, const std::vector<T>& v2) {
-    if (v1.size() != v2.size()) {
-        return false;
-    }
-    for (size_t i = 0; i < v1.size(); i++) {
-        if (!is_close(v1[i], v2[i])) {
-            return false;
-        }
-    }
-    return true;
-}
 
 #endif // TEST_COMMON_HPP_

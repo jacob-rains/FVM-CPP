@@ -9,6 +9,7 @@
 #include <cmath>
 #include <limits>
 
+// Method used to print any vector overloading the << operator
 template<class T>
 static std::ostream&
 operator<<(std::ostream& stream, const std::vector<T> v) {
@@ -19,6 +20,8 @@ operator<<(std::ostream& stream, const std::vector<T> v) {
     return stream;
 }
 
+// Runs a test function, printing out its name and it success status.
+// If the test fails, describe the error that caused it.
 void
 run_test(void(*test)(), const std::string test_name) {
     std::cout << "test " << test_name << ": ";
@@ -30,6 +33,7 @@ run_test(void(*test)(), const std::string test_name) {
     }
 }
 
+// Method used to compare two vectors by their elements
 template<class T, class U>
 bool
 operator==(std::vector<T>& v1, std::vector<U>& v2) {
@@ -43,12 +47,14 @@ operator==(std::vector<T>& v1, std::vector<U>& v2) {
     return result;
 }
 
+// Tests if two numbers are close in value
 template<class T, class U>
 static constexpr bool
 is_close(const T x, const U y) {
     return (std::fabs(x - y) < 10 * std::numeric_limits<float>::epsilon());
 }
 
+// Tests if two vectors are close by checking is_close for its components
 template<class T, class U>
 bool
 is_close(const std::vector<T>& v1, const std::vector<U>& v2) {
@@ -62,6 +68,7 @@ is_close(const std::vector<T>& v1, const std::vector<U>& v2) {
     return result;
 }
 
+// Assertion that throws a runtime error if x != y
 template<class T, class U>
 void
 assert_equal(const T x, const U y, const std::string errmsg = "x != y") {
@@ -70,6 +77,7 @@ assert_equal(const T x, const U y, const std::string errmsg = "x != y") {
     }
 }
 
+// Assertion that throws a runtime error if x is not close to y
 template<class T, class U>
 void
 assert_close(const T x, const U y, const std::string errmsg = "x is far from y") {

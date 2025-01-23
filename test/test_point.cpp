@@ -72,8 +72,8 @@ test_cross(void) {
     assert_close(test, ans);
 }
 
-int 
-main(void) {
+static void
+test_point() {
     std::cout << "========= test_point =========" << std::endl;
     RUN_TEST(test_point_add);
     RUN_TEST(test_point_sub);
@@ -84,6 +84,12 @@ main(void) {
     RUN_TEST(test_norm);
     RUN_TEST(test_dot);
     RUN_TEST(test_cross);
+}
 
+#ifndef TEST_EXCLUDE_MAIN
+int 
+main(void) {
+    test_point();
     return 0;
 }
+#endif // TEST_EXCLUDE_MAIN

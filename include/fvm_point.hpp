@@ -1,7 +1,6 @@
 #ifndef FVM_POINT_HPP_
 #define FVM_POINT_HPP_
 
-#include <string>
 #include <iostream>
 #include "fvm_basic.hpp"
 

@@ -24,7 +24,8 @@ CLEAN_TARGETS := $(TESTS)
 all: $(TESTS) run
 .PHONY:
 
-$(TESTS): $(OUT_DIR)/%: %.cpp makedirs $(LIBS) $(TEST_HEADERS)
+$(TESTS): $(OUT_DIR)/%: %.cpp $(LIBS) $(TEST_HEADERS)
+	@make makedirs
 	$(CXX) $(CXXFLAGS) $< -o $@ \
 	-I$(INC_DIR) -L$(BIN_DIR) $(addprefix -l,$(LIBNAMES))
 
