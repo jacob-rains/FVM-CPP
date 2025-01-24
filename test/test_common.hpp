@@ -30,4 +30,7 @@ static const FVM::Face& F1 = M1.faces()[0];
 static const FVM::Element& E1 = M1.elements()[0];
 static const FVM::fp_t S1 = 0.7518652694841894;
 
+// Location of polymesh
+static const std::string POLYMESH_DIR = "inputs/nonOrthogonal/constant/polyMesh/";
+
 #endif // TEST_COMMON_HPP_

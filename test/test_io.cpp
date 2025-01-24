@@ -13,7 +13,6 @@ using FVM::FLOAT_PATTERN;   // fvm_io.hpp
 using FVM::vectors_equal;
 
 static const boost::regex FLOAT_REGEX(FLOAT_PATTERN);
-static const std::string POLYMESH_DIR = "inputs/nonOrthogonal/constant/polyMesh/";
 static const std::vector<Point> NONORTHOGONAL_POINTS = {  
     Point(0, 1, 1),
     Point(0.5, 3, 1),

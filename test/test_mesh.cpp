@@ -5,8 +5,6 @@
 using FVM::Mesh; // "fvm.hpp"
 using FVM::INDENT;
 
-static const std::string POLYMESH_DIR = "inputs/nonOrthogonal/constant/polyMesh/";
-
 static void
 test_mesh_to_string() {
     const Mesh M = read_polyMesh(POLYMESH_DIR);
