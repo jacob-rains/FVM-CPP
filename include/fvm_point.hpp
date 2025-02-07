@@ -14,6 +14,7 @@ struct Point {
 
     // Constructors
     Point() : x(0), y(0), z(0) {}
+    Point(const fp_t value) : x(value), y(value), z(value) {}
     Point(const fp_t x, const fp_t y, const fp_t z)
     : x(x), y(y), z(z) {}
 
