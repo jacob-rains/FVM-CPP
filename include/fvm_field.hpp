@@ -8,7 +8,6 @@ namespace FVM {
 template<class T>
 struct Field {
 public:
-
     // Standard constructor
     Field(const std::string name, const idx_t num_faces, const idx_t num_elements) 
     : name_(name), face_values_(num_faces, 0), element_values_(num_elements, 0) {}
@@ -17,9 +16,11 @@ public:
     : name_(name), face_values_(face_values), element_values_(element_values) {}
 
     // Getters
-    std::vector<
-    std::vector<T>& face_values() { return this->face_values_; }
-    std::vector<T>& element_values() { return this->element_values_; }
+    FVM_INLINE std::string& name() { return this->name_; }
+    // Get field values at the mesh faces
+    FVM_INLINE std::vector<T>& face_values() { return this->face_values_; }
+    // Get field values at the mesh element centroids
+    FVM_INLINE std::vector<T>& element_values() { return this->element_values_; }
 
 private:
     std::string name_;
