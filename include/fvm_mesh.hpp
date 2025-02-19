@@ -46,13 +46,9 @@ public:
     neighbor_ids() const { return this->neighbor_ids_; }
     // Access mesh fields
     FVM_INLINE std::vector<ScalarField>&
-    get_face_scalars() { return this->face_scalar_fields_; }
-    FVM_INLINE std::vector<ScalarField>&
-    get_element_scalars() { return this->element_scalar_fields_; }
+    get_scalar_fields() { return this->scalar_fields_; }
     FVM_INLINE std::vector<VectorField>&
-    get_face_vectors() { return this->face_vector_fields_; }
-    FVM_INLINE std::vector<VectorField>&
-    get_element_vectors() { return this->element_vector_fields_; }
+    get_vector_fields() { return this->vector_fields_; }
 
     /* Setters */
     // Set array of points
@@ -90,10 +86,8 @@ private:
     std::vector<idx_t> owner_ids_;
     std::vector<idx_t> neighbor_ids_;
     // Mesh fields
-    std::vector<ScalarField> face_scalar_fields_;
-    std::vector<ScalarField> element_scalar_fields_;
-    std::vector<VectorField> face_vector_fields_;
-    std::vector<VectorField> element_vector_fields_;
+    std::vector<ScalarField> scalar_fields_;
+    std::vector<VectorField> vector_fields_;
     
 
     /* Private processors */
