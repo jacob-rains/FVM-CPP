@@ -6,6 +6,7 @@ include mk/CPlusPlus.mk
 INC_DIR := include
 SRC_DIR := src
 BIN_DIR := bin
+TEST_DIR := test
 
 # Target names
 LIB_NAME := fvm
@@ -33,7 +34,7 @@ all: build test
 
 # Build main executable
 $(EXE): $(EXE_NAME)$(SRC_EXT) $(LIB)
-	$(CXX) $< $(addprefix -I,$(INC_DIR)) -l$(LIB_NAME) -L$(BIN_DIR) -o $@
+	$(CXX) $< $(addprefix -I,$(INC_DIR)) $(addprefix -I,$(TEST_DIR)) -l$(LIB_NAME) -L$(BIN_DIR) -o $@
 
 # Build object files
 $(OBJS): %$(OBJ_EXT): %$(SRC_EXT) $(HEADERS)

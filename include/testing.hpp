@@ -8,6 +8,7 @@
 #include <vector>
 #include <cmath>
 #include <limits>
+#include "fvm_basic.hpp"
 
 // Method used to print any vector overloading the << operator
 template<class T>

@@ -82,7 +82,7 @@ match_regex_patterns(std::string file) {
 
 static void
 test_regex() {
-    const std::string filepath = "inputs/";
+    const std::string filepath = INPUT_DIR;
     const std::string filename = "regextest.txt";
     const bool test = match_regex_patterns(filepath + filename);
     assert((int) test);

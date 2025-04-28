@@ -1,70 +1,22 @@
-#include <iostream>
-#include <fstream>
+#define TEST_EXCLUDE_MAIN
+#define INPUT_DIR_DEFINED
+
 #include <string>
-#include <vector>
-#include <boost/regex.hpp>
+static const std::string INPUT_DIR = "test/inputs/";
 
-typedef boost::sregex_token_iterator boost_it;
+#include "test_point.cpp"
+#include "test_face.cpp"
+#include "test_element.cpp"
+#include "test_mesh.cpp"
+#include "test_io.cpp"
 
-static const std::string filepath = "./";
-static const std::string filename = "regextest.txt";
-static const std::string float_pattern = "\\d+\\.?\\d*";
-static const boost::regex float_re(float_pattern);
-
-static std::vector<std::string>
-match_all_regex(const boost::regex& reg, const std::string& text) {
-    boost_it match_iterator(text.begin(), text.end(), reg, 0);
-    boost_it end;
-    std::vector<std::string> matches;
-    for (; match_iterator != end; ++match_iterator) {
-        matches.push_back(*match_iterator);
-    }
-    return matches;
-}
-
-static void
-print_regex_patterns(std::string file) {
-    std::vector<std::string> matches;
-    std::string line;
-
-    std::ifstream infile(file);
-    
-    if (infile.is_open()) {
-        while (getline(infile, line)) {
-            std::cout << line << std::endl;
-            matches = match_all_regex(float_re, line);
-            if (matches.size() > 0) {
-                std::cout << matches.size() << " matches" << std::endl;
-                for (std::size_t i = 0; i < matches.size(); i++) {
-                    std::cout << matches[i] << std::endl;
-                }
-            } else {
-                std::cout << "No matches" << std::endl;
-            }
-        }
-        infile.close();
-    } else {
-        std::cout << "Unable to open " << filepath << std::endl;
-    }
-}
-
-int 
+int
 main(int argc, char* argv[]) {
-    std::string line;
-    std::string errmsg;
-    if (argc == 1) {
-        errmsg = "No input files...";
-        std::cerr << errmsg << std::endl;
-        throw(errmsg);
-    } else if (argc > 2) {
-        errmsg = "Too many input files (" + std::to_string(argc - 1)
-               + ").  Only one is needed...";
-        std::cerr << errmsg << std::endl;
-        throw(errmsg);
-    } else {
-        std::cout << "Regex pattern: " << float_pattern << std::endl;
-        print_regex_patterns(argv[1]);
-    }
+    test_point();
+    test_face();
+    test_element();
+    test_mesh();
+    test_io();
 
     return 0;
 }
