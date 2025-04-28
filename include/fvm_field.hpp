@@ -9,27 +9,17 @@ template<class T>
 struct Field {
 public:
     // Standard constructor
-    Field(const std::string name,
-          const idx_t num_face_values, 
-          const idx_t num_element_values) 
-    : name_(name),
-      face_values_(num_face_values, 0),
-      element_values_(num_element_values, 0) {}
+    Field(const std::string name, const idx_t num_values)
+    : name_(name), values_(num_values, 0) {}
     // Constructor for copying a field by its values
-    Field(const std::string name,
-          const std::vector<T>& face_values, 
-          const std::vector<T>& element_values) 
-    : name_(name),
-      face_values_(face_values), 
-      element_values_(element_values) {}
+    Field(const std::string name, const std::vector<T>& values)
+    : name_(name), values_(values) {} 
 
     // Getters
     FVM_INLINE std::string& name() { return this->name_; }
     // Get field values at the mesh faces
-    FVM_INLINE std::vector<T>& face_values() { return this->face_values_; }
-    FVM_INLINE std::vector<T>& element_values() { return this->element_values_; }
-    FVM_INLINE idx_t num_face_values() { return this->face_values_.size(); }
-    FVM_INLINE idx_t num_element_values() { return this->element_values_.size(); }
+    FVM_INLINE std::vector<T>& values() { return this->values_; }
+    FVM_INLINE idx_t num_values() { return this->values_.size(); }
 
     // Operator overloads
     Field operator+(const Field& other) const;
@@ -43,8 +33,7 @@ public:
 
 private:
     std::string name_;
-    std::vector<T> face_values_;
-    std::vector<T> element_values_;
+    std::vector<T> values_;
 };
 
 // Typedefs
@@ -57,18 +46,11 @@ Field<T>
 Field<T>::operator+(const Field<T>& other) const {
     Field<T> result(
         "(" + this->name + " + " + other.name_ + ")",
-        this->num_face_values(),
-        this->num_element_values()
-    );
+        this->values());
     // Add face fields
-    for (idx_t face_i = 0; face_i < this->num_face_values(); face_i++) {
-        result.face_values_[face_i] = 
-            this->face_values_[face_i] + other.face_values_[face_i];
-    }
-    // Add element fields
-    for (idx_t elem_i = 0; elem_i < this->num_element_values(); elem_i++) {
-        result.element_values_[elem_i] = 
-            this->element_values_[elem_i] + other.element_values_[elem_i];
+    for (idx_t face_i = 0; face_i < this->values(); face_i++) {
+        result.values_[face_i] = 
+            this->values_[face_i] + other.values_[face_i];
     }
     return result;
 }
@@ -78,18 +60,11 @@ Field<T>
 Field<T>::operator-(const Field<T>& other) const {
     Field<T> result(
         "(" + this->name + " - " + other.name_ + ")",
-        this->num_face_values(),
-        this->num_element_values()
-    );
+        this->values());
     // Subtract face fields
-    for (idx_t face_i = 0; face_i < this->num_face_values(); face_i++) {
-        result.face_values_[face_i] = 
-            this->face_values_[face_i] - other.face_values_[face_i];
-    }
-    // Subtract element fields
-    for (idx_t elem_i = 0; elem_i < this->num_element_values(); elem_i++) {
-        result.element_values_[elem_i] = 
-            this->element_values_[elem_i] - other.element_values_[elem_i];
+    for (idx_t face_i = 0; face_i < this->values(); face_i++) {
+        result.values_[face_i] = 
+            this->values_[face_i] - other.values_[face_i];
     }
     return result;
 }
@@ -99,18 +74,11 @@ Field<T>
 Field<T>::operator*(const Field<T>& other) const {
     Field<T> result(
         "(" + this->name + " * " + other.name_ + ")",
-        this->num_face_values(),
-        this->num_element_values()
-    );
+        this->values());
     // Multiply face fields
-    for (idx_t face_i = 0; face_i < this->num_face_values(); face_i++) {
-        result.face_values_[face_i] = 
-            this->face_values_[face_i] * other.face_values_[face_i];
-    }
-    // Multiply element fields
-    for (idx_t elem_i = 0; elem_i < this->num_element_values(); elem_i++) {
-        result.element_values_[elem_i] = 
-            this->element_values_[elem_i] * other.element_values_[elem_i];
+    for (idx_t face_i = 0; face_i < this->values(); face_i++) {
+        result.values_[face_i] = 
+            this->values_[face_i] * other.values_[face_i];
     }
     return result;
 }
@@ -120,18 +88,11 @@ Field<T>
 Field<T>::operator/(const Field<T>& other) const {
     Field<T> result(
         "(" + this->name + " / " + other.name_ + ")",
-        this->num_face_values(),
-        this->num_element_values()
-    );
+        this->values());
     // Divide face fields
-    for (idx_t face_i = 0; face_i < this->num_face_values(); face_i++) {
-        result.face_values_[face_i] = 
-            this->face_values_[face_i] / other.face_values_[face_i];
-    }
-    // Divide element fields
-    for (idx_t elem_i = 0; elem_i < this->num_element_values(); elem_i++) {
-        result.element_values_[elem_i] = 
-            this->element_values_[elem_i] / other.element_values_[elem_i];
+    for (idx_t face_i = 0; face_i < this->values(); face_i++) {
+        result.values_[face_i] = 
+            this->values_[face_i] / other.values_[face_i];
     }
     return result;
 }
@@ -142,16 +103,10 @@ Field<T>
 Field<T>::operator+(const fp_t other) const {
     Field<T> result(
         "(" + this->name + " + " + std::to_string(other) + ")",
-        this->num_face_values(),
-        this->num_element_values()
-    );
+        this->values());
     // Add face fields
-    for (idx_t face_i = 0; face_i < this->num_face_values(); face_i++) {
-        result.face_values_[face_i] = this->face_values_[face_i] + other;
-    }
-    // Add element fields
-    for (idx_t elem_i = 0; elem_i < this->num_element_values(); elem_i++) {
-        result.element_values_[elem_i] = this->element_values_[elem_i] + other;
+    for (idx_t face_i = 0; face_i < this->values(); face_i++) {
+        result.values_[face_i] = this->values_[face_i] + other;
     }
     return result;
 }
@@ -161,16 +116,10 @@ Field<T>
 Field<T>::operator-(const fp_t other) const {
     Field<T> result(
         "(" + this->name + " - " + std::to_string(other) + ")",
-        this->num_face_values(),
-        this->num_element_values()
-    );
+        this->values());
     // Subtract face fields
-    for (idx_t face_i = 0; face_i < this->num_face_values(); face_i++) {
-        result.face_values_[face_i] = this->face_values_[face_i] - other;
-    }
-    // Subtract element fields
-    for (idx_t elem_i = 0; elem_i < this->num_element_values(); elem_i++) {
-        result.element_values_[elem_i] = this->element_values_[elem_i] - other;
+    for (idx_t face_i = 0; face_i < this->values(); face_i++) {
+        result.values_[face_i] = this->values_[face_i] - other;
     }
     return result;
 }
@@ -180,16 +129,10 @@ Field<T>
 Field<T>::operator*(const fp_t other) const {
     Field<T> result(
         "(" + this->name + " * " + std::to_string(other) + ")",
-        this->num_face_values(),
-        this->num_element_values()
-    );
+        this->values());
     // Multiply face fields
-    for (idx_t face_i = 0; face_i < this->num_face_values(); face_i++) {
-        result.face_values_[face_i] = this->face_values_[face_i] * other;
-    }
-    // Multiply element fields
-    for (idx_t elem_i = 0; elem_i < this->num_element_values(); elem_i++) {
-        result.element_values_[elem_i] = this->element_values_[elem_i] * other;
+    for (idx_t face_i = 0; face_i < this->values(); face_i++) {
+        result.values_[face_i] = this->values_[face_i] * other;
     }
     return result;
 }
@@ -199,16 +142,10 @@ Field<T>
 Field<T>::operator/(const fp_t other) const {
     Field<T> result(
         "(" + this->name + " / " + std::to_string(other) + ")",
-        this->num_face_values(),
-        this->num_element_values()
-    );
+        this->values());
     // Divide face fields
-    for (idx_t face_i = 0; face_i < this->num_face_values(); face_i++) {
-        result.face_values_[face_i] = this->face_values_[face_i] / other;
-    }
-    // Divide element fields
-    for (idx_t elem_i = 0; elem_i < this->num_element_values(); elem_i++) {
-        result.element_values_[elem_i] = this->element_values_[elem_i] / other;
+    for (idx_t face_i = 0; face_i < this->values(); face_i++) {
+        result.values_[face_i] = this->values_[face_i] / other;
     }
     return result;
 }
@@ -217,51 +154,39 @@ Field<T>::operator/(const fp_t other) const {
 
 // Right-hand operator overloads
 template<class T>
-extern FVM_INLINE FVM::Field<T>
+FVM_INLINE FVM::Field<T>
 operator+(const FVM::fp_t other, const FVM::Field<T>& field) {
     return field + other;
 }
 
 template<class T>
-extern FVM::Field<T>
+FVM::Field<T>
 operator-(const FVM::fp_t other, const FVM::Field<T>& field) {
     FVM::Field<T> result(
         "(" + std::to_string(other) + " - " + field.name() + ")",
-        field.num_face_values(),
-        field.num_element_values()
-    );
+        field.values());
     // Subtract face fields
-    for (FVM::idx_t face_i = 0; face_i < field.num_face_values(); face_i++) {
-        result.face_values()[face_i] = other - field.face_values()[face_i];
-    }
-    // Subtract element fields
-    for (FVM::idx_t elem_i = 0; elem_i < field.num_element_values(); elem_i++) {
-        result.element_values()[elem_i] = other - field.element_values()[elem_i];
+    for (FVM::idx_t face_i = 0; face_i < field.values(); face_i++) {
+        result.values()[face_i] = other - field.values()[face_i];
     }
     return result;
 }
 
 template<class T>
-extern FVM_INLINE FVM::Field<T>
+FVM_INLINE FVM::Field<T>
 operator*(const FVM::fp_t other, const FVM::Field<T>& field) {
     return field * other;
 }
 
 template<class T>
-extern FVM::Field<T>
+FVM::Field<T>
 operator/(const FVM::fp_t other, const FVM::Field<T>& field) {
     FVM::Field<T> result(
         "(" + std::to_string(other) + " / " + field.name() + ")",
-        field.num_face_values(),
-        field.num_element_values()
-    );
+        field.values());
     // Divide face fields
-    for (FVM::idx_t face_i = 0; face_i < field.num_face_values(); face_i++) {
-        result.face_values()[face_i] = other / field.face_values()[face_i];
-    }
-    // Divide element fields
-    for (FVM::idx_t elem_i = 0; elem_i < field.num_element_values(); elem_i++) {
-        result.element_values()[elem_i] = other / field.element_values()[elem_i];
+    for (FVM::idx_t face_i = 0; face_i < field.values(); face_i++) {
+        result.values()[face_i] = other / field.values()[face_i];
     }
     return result;
 }
