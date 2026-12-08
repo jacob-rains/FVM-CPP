@@ -2,20 +2,25 @@
 .vscode/
 
 # build output
-bin/
+bin/*
+!bin/.gitkeep
+lib/*
+!lib/.gitkeep
+obj/*
+!obj/.gitkeep
 __pycache__/
 
 # build results
-*.o
-*.so
-*.a
-*.exe
-*.dll
-*.obj
-*.lib
-*.pyc
-*.pyd
-*.strings
-*.xxd
-*.i
-*.s
+*.[Oo]
+*.[Ss][Oo]
+*.[Aa]
+*.[Ee][Xx][Ee]
+*.[Dd][Ll][Ll]
+*.[Oo][Bb][Jj]
+*.[Ll][Ii][Bb]
+*.[Pp][Yy][Cc]
+*.[Pp][Yy][Dd]
+*.[Ss][Tt][Rr][Ii][Nn][Gg][Ss]
+*.[Xx][Xx][Dd]
+*.[Ii]
+*.[Ss]
