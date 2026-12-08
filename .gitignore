@@ -2,6 +2,8 @@
 .vscode/
 
 # build output
+test/bin/*
+!test/bin/.gitkeep
 bin/*
 !bin/.gitkeep
 lib/*
