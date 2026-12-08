@@ -11,6 +11,7 @@ obj/*
 __pycache__/
 
 # build results
+compile_commands.json
 *.[Oo]
 *.[Ss][Oo]
 *.[Aa]

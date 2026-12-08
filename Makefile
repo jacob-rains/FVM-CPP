@@ -6,6 +6,8 @@ include mk/CPlusPlus.mk
 INC_DIR := include
 SRC_DIR := src
 BIN_DIR := bin
+OBJ_DIR := obj
+LIB_DIR := lib
 TEST_DIR := test
 
 # Target names
@@ -16,13 +18,13 @@ LIB_EXT := $(SLIB_EXT)
 
 EXE := $(BIN_DIR)/$(EXE_NAME)
 # Converts "foo" to "$(BIN_DIR)/libfoo.a"
-LIB := $(BIN_DIR)/lib$(LIB_NAME)$(LIB_EXT)
+LIB := $(LIB_DIR)/lib$(LIB_NAME)$(LIB_EXT)
 
 SRCS := $(wildcard $(SRC_DIR)/*$(SRC_EXT))
 HEADERS := $(wildcard $(INC_DIR)/*$(HEADER_EXT)) \
 		   $(wildcard $(SRC_DIR)/*$(HEADER_EXT))
 
-OBJS := $(SRCS:$(SRC_EXT)=$(OBJ_EXT))
+OBJS := $(SRCS:$(SRC_DIR)/%$(SRC_EXT)=$(OBJ_DIR)/%$(OBJ_EXT))
 
 CLEAN_TARGETS := $(LIB) $(OBJS) $(EXE)
 
@@ -34,16 +36,19 @@ all: build test
 
 # Build main executable
 $(EXE): $(EXE_NAME)$(SRC_EXT) $(LIB)
-	$(CXX) $< $(addprefix -I,$(INC_DIR)) $(addprefix -I,$(TEST_DIR)) -l$(LIB_NAME) -L$(BIN_DIR) -o $@
+	$(CXX) $< $(addprefix -I,$(INC_DIR)) $(addprefix -I,$(TEST_DIR)) -l$(LIB_NAME) -L$(LIB_DIR) -o $@
 
 # Build object files
-$(OBJS): %$(OBJ_EXT): %$(SRC_EXT) $(HEADERS)
+$(OBJS): $(OBJ_DIR)/%$(OBJ_EXT): $(SRC_DIR)/%$(SRC_EXT) $(HEADERS)
 	$(CXX) $(CXXFLAGS) -static -c $< -o $@ -I$(INC_DIR) $(addprefix -I,$(EXT_DIR))
 
-# Build shared library
+# Build library
 $(LIB): $(OBJS)
-	@make makedirs
 	$(AR) $(ARFLAGS) $@ $(OBJS)
+
+compile_commands.json:
+	make allclean
+	bear -- make
 
 clean:
 	rm -f $(CLEAN_TARGETS)
@@ -65,10 +70,6 @@ clean-test test-clean cleantest testclean:
 dmsg:
 	$(info $(CXXFLAGS))
 .PHONY: dmsg
-
-makedirs:
-	@mkdir -p $(BIN_DIR)
-.PHONY: makedirs
 
 re:	clean build
 .PHONY: re
