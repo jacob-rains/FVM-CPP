@@ -42,7 +42,7 @@ HEADERS := $(wildcard $(INC_DIR)/*$(HEADER_EXT)) \
 
 OBJS := $(SRCS:$(SRC_DIR)/%$(SRC_EXT)=$(OBJ_DIR)/%$(OBJ_EXT))
 
-CLEAN_TARGETS := $(LIB) $(OBJS) $(EXE)
+CLEAN_TARGETS := $(LIB) $(OBJS) $(EXE) compile_commands.json
 
 build: $(OBJS) $(LIB) $(EXE)
 .PHONY: build
